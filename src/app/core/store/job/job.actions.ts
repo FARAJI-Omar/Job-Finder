@@ -58,12 +58,12 @@ export const removeFavoriteSuccess = createAction(
 
 export const addFavoriteFailure = createAction(
   '[Jobs] Add Favorite Failure', 
-  props<{ job: Job }>()
+  props<{ error: string }>()
 );
 
 export const removeFavoriteFailure = createAction(
   '[Jobs] Remove Favorite Failure', 
-  props<{ jobId: string }>()
+  props<{ error: string }>()
 );
 
 
