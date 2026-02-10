@@ -1,0 +1,16 @@
+<app-layout>
+    <app-search-bar></app-search-bar>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex gap-6">
+            <!-- Filters Sidebar - 20% width -->
+            <aside class="w-1/4 shrink-0">
+                <app-filter-jobs></app-filter-jobs>
+            </aside>
+            
+            <!-- Job Cards Section - 80% width -->
+            <main class="flex-1 ml-16">
+                <app-job-card></app-job-card>
+            </main>
+        </div>
+    </div>
+</app-layout>
