@@ -1,20 +1,37 @@
-import { Component } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Store } from '@ngrx/store';
+import { Job } from '../../../models/Job';
+import * as JobActions from '../../../store/job/job.actions';
+import { TimeAgoPipe } from '../../pipes/time-ago.pipe';
+import { CompanyLogoPipe } from '../../pipes/company-logo.pipe';
+import { selectFavorites, selectApplications } from '../../../store/job/job.selectors';
 
 @Component({
   selector: 'app-job-card',
-  imports: [CommonModule],
+  imports: [CommonModule, TimeAgoPipe, CompanyLogoPipe],
   templateUrl: './job-card.html',
 })
 export class JobCard {
-  isFavorite = false;
-  isApplied = false;
+  job = input.required<Job>();
+  private store = inject(Store);
+  isExpanded = signal(false);
 
-  toggleFavorite() {
-    this.isFavorite = !this.isFavorite;
+  private favorites = this.store.selectSignal(selectFavorites);
+  private applications = this.store.selectSignal(selectApplications);
+
+  isFavorite = computed(() => this.favorites().some(f => f.id === this.job().id));
+  isApplied = computed(() => this.applications().some(a => a.offerId === this.job().id));
+
+  toggleExpand(): void {
+    this.isExpanded.set(!this.isExpanded());
   }
 
-  toggleApply() {
-    this.isApplied = !this.isApplied;
+  toggleFavorite(): void {
+    this.store.dispatch(JobActions.toggleFavorite({ job: this.job() }));
+  }
+
+  toggleApply(): void {
+    this.store.dispatch(JobActions.applyToJob({ job: this.job() }));
   }
 }
