@@ -33,12 +33,6 @@ export interface UsaJobsItem {
     };
 }
 
-// Job Search Result
-export interface JobSearchResult {
-  jobs: Job[];
-  totalCount: number;
-}
-
 // Job Model
 export interface Job {
     id: string; 
