@@ -13,10 +13,12 @@
       <h3 class="text-sm font-semibold text-gray-900">Trier par</h3>
     </div>
     <select
+      [value]="currentSort()"
+      (change)="onSortChange($event)"
       class="w-full px-2 py-1 border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-orange-400 bg-white"
     >
-      <option>Le plus récent</option>
-      <option>Le plus ancien</option>
+      <option value="newest">Le plus récent</option>
+      <option value="oldest">Le plus ancien</option>
     </select>
   </div>
 
@@ -111,4 +113,5 @@
       <div class="text-center text-orange-500 font-semibold">$50k - $120k</div>
     </div>
   </div>
+
 </div>
