@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { map, Observable } from 'rxjs';
+import { map, Observable, switchMap } from 'rxjs';
 import { Job } from '../models/Job';
 import { Favorite } from '../models/Favorite';
 import { Application } from '../models/Application';
@@ -31,11 +31,7 @@ export class UserDataService {
       params: { userId, offerId: jobId }
     }).pipe(
       map(favs => favs[0]),
-      map(fav => {
-        if (fav?.id) {
-          this.http.delete(`${this.jsonServerUrl}/favorites/${fav.id}`).subscribe();
-        }
-      })
+      switchMap(fav => this.http.delete<void>(`${this.jsonServerUrl}/favorites/${fav.id}`))
     );
   }
 
