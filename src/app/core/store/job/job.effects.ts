@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { catchError, map, switchMap, of } from 'rxjs';
+import { catchError, map, switchMap, of, EMPTY } from 'rxjs';
 import { JobApiService } from '../../services/job-api.service';
 import { UserDataService } from '../../services/user-data.service';
+import { AuthService } from '../../services/auth.service';
 import * as JobActions from './job.actions';
 import { inject } from '@angular/core/primitives/di';
 
@@ -12,6 +13,7 @@ export class JobEffects{
     private actions$ = inject(Actions);
     private jobService = inject(JobApiService);
     private userDataService = inject(UserDataService);
+    private authService = inject(AuthService);
 
     // Jobs (external API) 
     loadJobs$ = createEffect(() =>
@@ -33,27 +35,31 @@ export class JobEffects{
     loadFavorites$ = createEffect(() =>
       this.actions$.pipe(
         ofType(JobActions.loadFavorites),
-        switchMap(() =>
-          this.userDataService.getFavorites('1').pipe(
+        switchMap(() => {
+          const userId = this.authService.getUserId();
+          if (!userId) return EMPTY;
+          return this.userDataService.getFavorites(userId).pipe(
             map(favorites => JobActions.loadFavoritesSuccess({ favorites })),
             catchError(error =>
               of(JobActions.loadFavoritesFailure({ error: error.message || 'Failed to load favorites' }))
             )
-          )
-        )
+          );
+        })
       )
     );
 
     toggleFavorite$ = createEffect(() =>
       this.actions$.pipe(
         ofType(JobActions.toggleFavorite),
-        switchMap(({ job }) =>
-          this.userDataService.getFavorites('1').pipe(
+        switchMap(({ job }) => {
+          const userId = this.authService.getUserId();
+          if (!userId) return EMPTY;
+          return this.userDataService.getFavorites(userId).pipe(
             switchMap(favorites => {
               const existing = favorites.find(f => f.id === job.id);
               if (existing) {
                 // Remove favorite
-                return this.userDataService.removeFavorite('1', job.id).pipe(
+                return this.userDataService.removeFavorite(userId, job.id).pipe(
                   map(() => JobActions.toggleFavoriteSuccess({ job })),
                   catchError(error =>
                     of(JobActions.toggleFavoriteFailure({ error: error.message || 'Failed to remove favorite' }))
@@ -61,7 +67,7 @@ export class JobEffects{
                 );
               } else {
                 // Add favorite
-                return this.userDataService.addFavorite('1', job).pipe(
+                return this.userDataService.addFavorite(userId, job).pipe(
                   map(() => JobActions.toggleFavoriteSuccess({ job })),
                   catchError(error =>
                     of(JobActions.toggleFavoriteFailure({ error: error.message || 'Failed to add favorite' }))
@@ -69,8 +75,8 @@ export class JobEffects{
                 );
               }
             })
-          )
-        )
+          );
+        })
       )
     );
 
@@ -79,28 +85,32 @@ export class JobEffects{
     loadApplications$ = createEffect(() =>
       this.actions$.pipe(
         ofType(JobActions.loadApplications),
-        switchMap(() =>
-          this.userDataService.getApplications('1').pipe(
+        switchMap(() => {
+          const userId = this.authService.getUserId();
+          if (!userId) return EMPTY;
+          return this.userDataService.getApplications(userId).pipe(
             map(applications => JobActions.loadApplicationsSuccess({ applications })),
             catchError(error =>
               of(JobActions.loadApplicationsFailure({ error: error.message || 'Failed to load applications' }))
             )
-          )
-        )
+          );
+        })
       )
     );
 
     applyToJob$ = createEffect(() =>
       this.actions$.pipe(
         ofType(JobActions.applyToJob),
-        switchMap(({ job, notes }) =>
-          this.userDataService.applyToJob('1', job, notes).pipe(
+        switchMap(({ job, notes }) => {
+          const userId = this.authService.getUserId();
+          if (!userId) return EMPTY;
+          return this.userDataService.applyToJob(userId, job, notes).pipe(
             map(application => JobActions.applyToJobSuccess({ application })),
             catchError(error =>
               of(JobActions.applyToJobFailure({ error: error.message || 'Failed to apply' }))
             )
-          )
-        )
+          );
+        })
       )
     );
 
@@ -126,6 +136,20 @@ export class JobEffects{
             map(application => JobActions.updateApplicationSuccess({ application })),
             catchError(error =>
               of(JobActions.updateApplicationFailure({ error: error.message || 'Failed to update notes' }))
+            )
+          )
+        )
+      )
+    );
+
+    deleteApplication$ = createEffect(() =>
+      this.actions$.pipe(
+        ofType(JobActions.deleteApplication),
+        switchMap(({ applicationId }) =>
+          this.userDataService.deleteApplication(applicationId).pipe(
+            map(() => JobActions.deleteApplicationSuccess({ applicationId })),
+            catchError(error =>
+              of(JobActions.deleteApplicationFailure({ error: error.message || 'Failed to delete application' }))
             )
           )
         )

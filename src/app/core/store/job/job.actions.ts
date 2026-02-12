@@ -117,3 +117,18 @@ export const updateApplicationFailure = createAction(
     '[Jobs] Update Application Failure',
     props<{ error: string }>()
 );
+
+export const deleteApplication = createAction(
+    '[Jobs] Delete Application',
+    props<{ applicationId: string }>()
+);
+
+export const deleteApplicationSuccess = createAction(
+    '[Jobs] Delete Application Success',
+    props<{ applicationId: string }>()
+);
+
+export const deleteApplicationFailure = createAction(
+    '[Jobs] Delete Application Failure',
+    props<{ error: string }>()
+);

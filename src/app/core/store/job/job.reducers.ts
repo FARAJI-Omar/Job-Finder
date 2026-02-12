@@ -63,7 +63,8 @@ export const jobsReducer = createReducer(
     })),
     on(JobsActions.applyToJob, 
         JobsActions.updateApplicationStatus, 
-        JobsActions.updateApplicationNotes, (state) => ({
+        JobsActions.updateApplicationNotes,
+        JobsActions.deleteApplication, (state) => ({
         ...state,
         loadingApplications: true,
         error: null
@@ -77,6 +78,12 @@ export const jobsReducer = createReducer(
     on(JobsActions.updateApplicationSuccess, (state, {application}) => ({
         ...state,
         applications: state.applications.map(app => app.id === application.id ? application: app),
+        loadingApplications: false,
+        error: null
+    })),
+    on(JobsActions.deleteApplicationSuccess, (state, {applicationId}) => ({
+        ...state,
+        applications: state.applications.filter(app => app.id !== applicationId),
         loadingApplications: false,
         error: null
     })),
@@ -102,6 +109,7 @@ export const jobsReducer = createReducer(
       JobsActions.loadApplicationsFailure, 
       JobsActions.applyToJobFailure, 
       JobsActions.updateApplicationFailure,
+      JobsActions.deleteApplicationFailure,
       (state, { error }) => ({
         ...state,
         loadingApplications: false,
