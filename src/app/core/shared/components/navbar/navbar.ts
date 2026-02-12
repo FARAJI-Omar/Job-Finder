@@ -1,6 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { AuthService } from '../../../services/auth.service';
 
 @Component({
   selector: 'app-navbar',
@@ -8,6 +10,10 @@ import { RouterModule } from '@angular/router';
   templateUrl: './navbar.html',
 })
 export class Navbar {
+  private authService = inject(AuthService);
+
+  currentUser = toSignal(this.authService.currentUser$, { initialValue: this.authService.currentUser });
+
   isMenuOpen = false;
   isUserMenuOpen = false;
 
@@ -20,6 +26,7 @@ export class Navbar {
   }
 
   logout() {
-    console.log('Logout clicked');
+    this.isUserMenuOpen = false;
+    this.authService.logout();
   }
 }
