@@ -66,14 +66,18 @@ export class UserDataService {
     return this.http.patch<Application>(`${this.jsonServerUrl}/applications/${applicationId}`, changes);
   }
 
+  deleteApplication(applicationId: string): Observable<void> {
+    return this.http.delete<void>(`${this.jsonServerUrl}/applications/${applicationId}`);
+  }
+
   // helpers to convert between Job and Favorite
   private jobToFavorite(userId: string, job: Job): Omit<Favorite, 'id'> {
     const { id: offerId, title, company, location } = job;
-    return { userId, offerId, title, company, location };
+    return { userId, offerId, title, company, location, dateAdded: new Date().toISOString() };
   }
 
   private favoriteToJob(fav: Favorite): Job {
-    const { offerId: id, title, company, location } = fav;
-    return { id, title, company, location, date: '', description: '', url: '' };
+    const { offerId: id, title, company, location, dateAdded } = fav;
+    return { id, title, company, location, date: dateAdded, description: '', url: '' };
   }
 }
