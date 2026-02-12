@@ -1,0 +1,44 @@
+<div class="fixed inset-0 backdrop-blur-sm flex items-center justify-center p-4 z-50 border border-red-500">
+  <div class="bg-white rounded-lg shadow-xl max-w-md w-full p-6 border border-red-600">
+    <h2 class="text-xl font-bold text-gray-900 mb-4">Supprimer le compte</h2>
+
+    <div class="mb-6">
+      <p class="text-gray-700 mb-4">
+        Êtes-vous sûr de vouloir supprimer votre compte ? Cette action est irréversible.
+      </p>
+
+      <div class="space-y-2">
+        <label for="password" class="block text-sm font-medium text-gray-700">
+          Entrez votre mot de passe pour confirmer
+        </label>
+        <input
+          id="password"
+          type="password"
+          [formControl]="passwordControl"
+          class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
+          placeholder="Entrez votre mot de passe"
+        />
+        @if (errorMessage()) {
+          <p class="text-red-600 text-sm">{{ errorMessage() }}</p>
+        }
+      </div>
+    </div>
+
+    <div class="flex gap-3 justify-end">
+      <button
+        type="button"
+        (click)="cancel()"
+        class="px-4 py-2 text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg font-medium"
+      >
+        Annuler
+      </button>
+      <button
+        type="button"
+        (click)="confirmDelete()"
+        class="px-4 py-2 text-white bg-red-600 hover:bg-red-700 rounded-lg font-medium"
+      >
+        Supprimer le compte
+      </button>
+    </div>
+  </div>
+</div>
