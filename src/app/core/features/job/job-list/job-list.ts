@@ -4,9 +4,10 @@ import { SearchBar } from "../search-bar/search-bar";
 import { FilterJobs } from "../filter-jobs/filter-jobs";
 import { JobCard } from "../../../shared/components/job-card/job-card";
 import { Store } from '@ngrx/store';
-import * as JobActions from '../../../store/job/job.actions';
-import { selectIsLoading, selectMappedSearchResults } from '../../../store/job/job.selectors';
 import { Loader } from "../../../shared/components/loader/loader";
+import { JobSearchService } from '../../../services/job-search.service';
+import * as FavoriteActions from '../../../store/favorite/favorite.actions';
+import * as ApplicationActions from '../../../store/application/application.actions';
 
 @Component({
   selector: 'app-job-list',
@@ -15,15 +16,17 @@ import { Loader } from "../../../shared/components/loader/loader";
 })
 export class JobList implements OnInit {
   private store = inject(Store);
+  jobSearchService = inject(JobSearchService);
 
-  jobs$ = this.store.selectSignal(selectMappedSearchResults);
-  isloading = this.store.selectSignal(selectIsLoading);
+  jobs$ = this.jobSearchService.mappedSearchResults;
+  isloading = this.jobSearchService.isLoading;
+  error = this.jobSearchService.error;
   
   ngOnInit() {
     if (this.jobs$().length === 0) {
-      this.store.dispatch(JobActions.loadJobs({}));
-      this.store.dispatch(JobActions.loadFavorites());
-      this.store.dispatch(JobActions.loadApplications());
+      this.jobSearchService.searchJobs();
+      this.store.dispatch(FavoriteActions.loadFavorites());
+      this.store.dispatch(ApplicationActions.loadApplications());
     }
   }
 }
