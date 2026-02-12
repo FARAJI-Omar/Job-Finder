@@ -56,7 +56,7 @@ export class FavoriteEffects {
                 )
               );
             } else {
-              return this.userDataService.addFavorite(this.userId, job).pipe(
+              return this.userDataService.addFavorite(userId, job).pipe(
                 map(() => FavoriteActions.toggleFavoriteSuccess({ job })),
                 catchError((error) =>
                   of(
