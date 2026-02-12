@@ -1,7 +1,7 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { selectFavorites, selectIsLoadingFavorites, selectError } from '../../../store/job/job.selectors';
-import * as JobActions from '../../../store/job/job.actions';
+import { selectFavorites, selectIsLoadingFavorites, selectFavoriteError } from '../../../store/favorite/favorite.selectors';
+import * as FavoriteActions from '../../../store/favorite/favorite.actions';
 import { Loader } from '../../../shared/components/loader/loader';
 import { CommonModule } from '@angular/common';
 import { CompanyLogoPipe } from '../../../shared/pipes/company-logo.pipe';
@@ -17,7 +17,7 @@ export class Favorites implements OnInit {
   
   favorites = this.store.selectSignal(selectFavorites);
   isLoading = this.store.selectSignal(selectIsLoadingFavorites);
-  error = this.store.selectSignal(selectError);
+  error = this.store.selectSignal(selectFavoriteError);
   
   currentPage = signal(1);
   itemsPerPage = 10;
@@ -47,11 +47,11 @@ export class Favorites implements OnInit {
   });
   
   ngOnInit(): void {
-    this.store.dispatch(JobActions.loadFavorites());
+    this.store.dispatch(FavoriteActions.loadFavorites());
   }
   
   removeFavorite(job: any): void {
-    this.store.dispatch(JobActions.toggleFavorite({ job }));
+    this.store.dispatch(FavoriteActions.toggleFavorite({ job }));
   }
   
   onSortChange(event: Event): void {
