@@ -1,8 +1,6 @@
 import { Component, inject } from '@angular/core';
-import { Store } from '@ngrx/store';
 import { FormsModule } from '@angular/forms';
-import * as JobActions from '../../../store/job/job.actions';
-import { selectCurrentSort } from '../../../store/job/job.selectors';
+import { JobSearchService } from '../../../services/job-search.service';
 
 @Component({
   selector: 'app-filter-jobs',
@@ -10,13 +8,12 @@ import { selectCurrentSort } from '../../../store/job/job.selectors';
   templateUrl: './filter-jobs.html',
 })
 export class FilterJobs {
-  private store = inject(Store);
+  private jobSearchService = inject(JobSearchService);
 
-  currentSort = this.store.selectSignal(selectCurrentSort);
+  currentSort = this.jobSearchService.currentSort;
 
   onSortChange(event: Event) {
     const sortBy = (event.target as HTMLSelectElement).value;
-    this.store.dispatch(JobActions.setSort({ sortBy }));
-    this.store.dispatch(JobActions.loadJobs({ sortBy }));
+    this.jobSearchService.setSort(sortBy);
   }
 }
