@@ -32,10 +32,32 @@
     </div>
   }
 
-  <!-- Loading State -->
+  // skeleton loader
   @if (isLoading()) {
-    <div class="flex justify-center items-center py-20">
-      <app-loader />
+    <div class="bg-white rounded-lg shadow overflow-hidden">
+      <div class="bg-gray-100 border-b border-gray-200">
+        <div class="grid grid-cols-12 gap-4 px-6 py-3">
+          <div class="col-span-3"><ngx-skeleton-loader [theme]="{ height: '12px', width: '80px' }"></ngx-skeleton-loader></div>
+          <div class="col-span-3"><ngx-skeleton-loader [theme]="{ height: '12px', width: '60px' }"></ngx-skeleton-loader></div>
+          <div class="col-span-2"><ngx-skeleton-loader [theme]="{ height: '12px', width: '90px' }"></ngx-skeleton-loader></div>
+          <div class="col-span-2"><ngx-skeleton-loader [theme]="{ height: '12px', width: '80px' }"></ngx-skeleton-loader></div>
+          <div class="col-span-2"><ngx-skeleton-loader [theme]="{ height: '12px', width: '60px' }"></ngx-skeleton-loader></div>
+        </div>
+      </div>
+      <div class="divide-y divide-gray-200">
+        @for (item of [1, 2, 3, 4, 5]; track item) {
+          <div class="grid grid-cols-12 gap-4 px-6 py-4 items-center">
+            <div class="col-span-3 flex items-center gap-3">
+              <ngx-skeleton-loader [theme]="{ height: '48px', width: '48px', 'border-radius': '8px' }"></ngx-skeleton-loader>
+              <ngx-skeleton-loader [theme]="{ height: '16px', width: '120px' }"></ngx-skeleton-loader>
+            </div>
+            <div class="col-span-3"><ngx-skeleton-loader [theme]="{ height: '16px', width: '150px' }"></ngx-skeleton-loader></div>
+            <div class="col-span-2"><ngx-skeleton-loader [theme]="{ height: '16px', width: '100px' }"></ngx-skeleton-loader></div>
+            <div class="col-span-2"><ngx-skeleton-loader [theme]="{ height: '16px', width: '90px' }"></ngx-skeleton-loader></div>
+            <div class="col-span-2 flex justify-center"><ngx-skeleton-loader [theme]="{ height: '24px', width: '24px', 'border-radius': '50%' }"></ngx-skeleton-loader></div>
+          </div>
+        }
+      </div>
     </div>
   }
 

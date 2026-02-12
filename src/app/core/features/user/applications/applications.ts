@@ -2,14 +2,14 @@ import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { selectApplications, selectIsLoadingApplications, selectApplicationError } from '../../../store/application/application.selectors';
 import * as ApplicationActions from '../../../store/application/application.actions';
-import { Loader } from '../../../shared/components/loader/loader';
+import { NgxSkeletonLoaderComponent } from 'ngx-skeleton-loader';
 import { CommonModule } from '@angular/common';
 import { CompanyLogoPipe } from '../../../shared/pipes/company-logo.pipe';
 import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-applications',
-  imports: [Loader, CommonModule, CompanyLogoPipe, FormsModule],
+  imports: [NgxSkeletonLoaderComponent, CommonModule, CompanyLogoPipe, FormsModule],
   templateUrl: './applications.html',
 })
 export class Applications implements OnInit {

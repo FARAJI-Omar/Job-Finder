@@ -2,14 +2,14 @@ import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { selectFavorites, selectIsLoadingFavorites, selectFavoriteError } from '../../../store/favorite/favorite.selectors';
 import * as FavoriteActions from '../../../store/favorite/favorite.actions';
-import { Loader } from '../../../shared/components/loader/loader';
+import { NgxSkeletonLoaderComponent } from 'ngx-skeleton-loader';
 import { CommonModule } from '@angular/common';
 import { CompanyLogoPipe } from '../../../shared/pipes/company-logo.pipe';
 import { TimeAgoPipe } from '../../../shared/pipes/time-ago.pipe';
 
 @Component({
   selector: 'app-favorites',
-  imports: [Loader, CommonModule, CompanyLogoPipe, TimeAgoPipe],
+  imports: [NgxSkeletonLoaderComponent, CommonModule, CompanyLogoPipe, TimeAgoPipe],
   templateUrl: './favorites.html',
 })
 export class Favorites implements OnInit {
