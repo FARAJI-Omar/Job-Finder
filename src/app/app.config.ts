@@ -5,8 +5,10 @@ import { provideHttpClient } from '@angular/common/http';
 import { routes } from './app.routes';
 import { provideStore } from '@ngrx/store';
 import { provideEffects } from '@ngrx/effects';
-import { jobsReducer } from './core/store/job/job.reducers';
-import { JobEffects } from './core/store/job/job.effects';
+import { favoritesReducer } from './core/store/favorite/favorite.reducers';
+import { applicationsReducer } from './core/store/application/application.reducers';
+import { FavoriteEffects } from './core/store/favorite/favorite.effects';
+import { ApplicationEffects } from './core/store/application/application.effects';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -14,7 +16,7 @@ export const appConfig: ApplicationConfig = {
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
     provideHttpClient(),
-    provideStore({jobs: jobsReducer}),
-    provideEffects(JobEffects)
+    provideStore({ favorites: favoritesReducer, applications: applicationsReducer }),
+    provideEffects(FavoriteEffects, ApplicationEffects)
 ]
 };
