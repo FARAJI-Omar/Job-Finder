@@ -10,7 +10,7 @@ import { Application } from "../../models/Application";
 
 export const loadJobs = createAction(
     '[Jobs] Load Jobs',
-    props<{ keyword?: string, location?: string }>()
+    props<{ keyword?: string, location?: string, sortBy?: string }>()
 );
 
 export const loadJobsSuccess = createAction(
@@ -21,6 +21,12 @@ export const loadJobsSuccess = createAction(
 export const loadJobsFailure = createAction(
     '[Jobs] Load Jobs Failure',
     props<{ error: string }>()
+);
+
+// sort actions
+export const setSort = createAction(
+    '[Jobs] Set Sort',
+    props<{ sortBy: string }>()
 );
 
 
@@ -42,29 +48,22 @@ export const loadFavoritesFailure = createAction(
 );
 
 export const toggleFavorite = createAction(
-  '[Jobs] Toggle Favorite', 
-  props<{ job: Job }>()
+    '[Jobs] Toggle Favorite', 
+    props<{ job: Job }>()
 );
 
-export const addFavoriteSuccess = createAction(
-  '[Jobs] Add Favorite Success', 
-  props<{ job: Job }>()
+export const toggleFavoriteSuccess = createAction(
+    '[Jobs] Toggle Favorite Success', 
+    props<{ job: Job }>()
 );
 
-export const removeFavoriteSuccess = createAction(
-  '[Jobs] Remove Favorite Success', 
-  props<{ jobId: string }>()
-);
 
-export const addFavoriteFailure = createAction(
-  '[Jobs] Add Favorite Failure', 
+export const toggleFavoriteFailure = createAction(
+  '[Jobs] Toggle Favorite Failure', 
   props<{ error: string }>()
 );
 
-export const removeFavoriteFailure = createAction(
-  '[Jobs] Remove Favorite Failure', 
-  props<{ error: string }>()
-);
+
 
 
 // applications actions (json server)
@@ -116,5 +115,20 @@ export const updateApplicationSuccess = createAction(
 
 export const updateApplicationFailure = createAction(
     '[Jobs] Update Application Failure',
+    props<{ error: string }>()
+);
+
+export const deleteApplication = createAction(
+    '[Jobs] Delete Application',
+    props<{ applicationId: string }>()
+);
+
+export const deleteApplicationSuccess = createAction(
+    '[Jobs] Delete Application Success',
+    props<{ applicationId: string }>()
+);
+
+export const deleteApplicationFailure = createAction(
+    '[Jobs] Delete Application Failure',
     props<{ error: string }>()
 );

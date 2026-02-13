@@ -10,89 +10,115 @@ export const jobsFeatureKey = 'jobs';
 export const jobsReducer = createReducer(
     initialJobsState,
     //search and load jobs
-    on(JobsActions.loadJobs, (state) => ({
+    on(JobsActions.loadJobs, (state, {sortBy}) => ({
         ...state,
-        loading: true,
-        error: null
+        loadingJobs: true,
+        error: null,
+        currentSort: sortBy || state.currentSort,
     })),
     on(JobsActions.loadJobsSuccess, (state, { jobs }) => ({
         ...state,
-        searchResults: jobs
+        searchResults: jobs,
+        loadingJobs: false,
+        error: null
     })),
     //favorites
     on(JobsActions.loadFavorites, (state) => ({
         ...state,
-        loading: true,
+        loadingFavorites: true,
         error: null
     })),
     on(JobsActions.loadFavoritesSuccess, (state, { favorites }) => ({
         ...state,
         favorites: favorites,
-        loading: false,
+        loadingFavorites: false,
         error: null
     })),
     //add/remove favorites
     on(JobsActions.toggleFavorite, (state) => ({
         ...state,
-        loading: true,
         error: null
     })),
+    on(JobsActions.toggleFavoriteSuccess, (state, { job }) => {
+        const isAlreadyFavorite = state.favorites.some(f => f.id === job.id);
 
-    on(JobsActions.addFavoriteSuccess, (state, { job }) => ({
-        ...state,
-        favorites: [...state.favorites, job],
-        loading: false,
-        error: null
-    })),
-    on(JobsActions.removeFavoriteSuccess, (state, { jobId }) => ({
-    ...state,
-      favorites: state.favorites.filter(f => f.id !== jobId),
-        loading: false,
-        error: null
-    })),
+        return {
+            ...state,
+            favorites: isAlreadyFavorite ? state.favorites.filter(f => f.id !== job.id) : [...state.favorites, job],
+            error: null
+        };
+    }),
+
     //applications 
     on(JobsActions.loadApplications, (state) => ({
         ...state,
-        loading: true,
+        loadingApplications: true,
         error: null
     })),
     on(JobsActions.loadApplicationsSuccess, (state, { applications }) => ({
       ...state,
       applications: applications,
-      loading: false,
+      loadingApplications: false,
       error: null
     })),
     on(JobsActions.applyToJob, 
         JobsActions.updateApplicationStatus, 
-        JobsActions.updateApplicationNotes, (state) => ({
+        JobsActions.updateApplicationNotes,
+        JobsActions.deleteApplication, (state) => ({
         ...state,
-        loading: true,
+        loadingApplications: true,
         error: null
     })),
     on(JobsActions.applyToJobSuccess, (state, {application}) => ({
         ...state,
         applications: [...state.applications, application],
-        loading: false,
+        loadingApplications: false,
         error: null
     })),
     on(JobsActions.updateApplicationSuccess, (state, {application}) => ({
         ...state,
         applications: state.applications.map(app => app.id === application.id ? application: app),
-        loading: false,
+        loadingApplications: false,
+        error: null
+    })),
+    on(JobsActions.deleteApplicationSuccess, (state, {applicationId}) => ({
+        ...state,
+        applications: state.applications.filter(app => app.id !== applicationId),
+        loadingApplications: false,
         error: null
     })),
     //failures
     on(
+      JobsActions.loadJobsFailure,
+      (state, { error }) => ({
+        ...state,
+        loadingJobs: false,
+        error: error
+      })
+    ),
+    on(
+      JobsActions.loadFavoritesFailure,
+      JobsActions.toggleFavoriteFailure,
+      (state, { error }) => ({
+        ...state,
+        loadingFavorites: false,
+        error: error
+      })
+    ),
+    on(
       JobsActions.loadApplicationsFailure, 
       JobsActions.applyToJobFailure, 
       JobsActions.updateApplicationFailure,
-      JobsActions.loadJobsFailure,
-      JobsActions.loadFavoritesFailure,
-      JobsActions.addFavoriteFailure,
+      JobsActions.deleteApplicationFailure,
       (state, { error }) => ({
         ...state,
-        loading: false,
+        loadingApplications: false,
         error: error
       })
-  )
+    ),
+    // sort
+    on(JobsActions.setSort, (state, { sortBy }) => ({
+        ...state,
+        currentSort: sortBy
+    }))
 )

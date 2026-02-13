@@ -9,14 +9,22 @@ export interface JobsState {
     favorites: Job[]; 
     applications: Application[];
 
-    loading: boolean;
+    loadingJobs: boolean;
+    loadingFavorites: boolean;
+    loadingApplications: boolean;
     error: string | null;
+
+    currentSort: string;
 }
 
 export const initialJobsState: JobsState = {
     searchResults: [],
     favorites: [],
     applications: [],
-    loading: false,
-    error: null
+    loadingJobs: false,
+    loadingFavorites: false,
+    loadingApplications: false,
+    error: null,
+
+    currentSort: 'newest'
 };

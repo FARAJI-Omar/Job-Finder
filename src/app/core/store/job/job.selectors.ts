@@ -22,12 +22,27 @@ export const selectApplications = createSelector(
 
 export const selectIsLoading = createSelector(
     selectJobsState,
-    (state) => state.loading
+    (state) => state.loadingJobs
+);
+
+export const selectIsLoadingFavorites = createSelector(
+    selectJobsState,
+    (state) => state.loadingFavorites
+);
+
+export const selectIsLoadingApplications = createSelector(
+    selectJobsState,
+    (state) => state.loadingApplications
 );
 
 export const selectError = createSelector(
     selectJobsState,
     (state) => state.error
+);
+
+export const selectIsFavorite = (jobId: string) => createSelector(
+    selectFavorites,
+    (favorites) => favorites.some(fav => fav.id === jobId)
 );
 
 // mapped selector to combine search results with favorites and applications 
@@ -50,6 +65,12 @@ export const selectMappedSearchResults = createSelector(
         });
     }
 
+);
+
+// sort selector
+export const selectCurrentSort = createSelector(
+    selectJobsState,
+    (state) => state.currentSort
 );
 
 // total counts selectors
