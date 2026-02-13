@@ -4,7 +4,6 @@ import { Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { Job } from '../../../models/Job';
 import { AuthService } from '../../../services/auth.service';
-import { JobSearchService } from '../../../services/job-search.service';
 import { TimeAgoPipe } from '../../pipes/time-ago.pipe';
 import { CompanyLogoPipe } from '../../pipes/company-logo.pipe';
 import * as FavoriteActions from '../../../store/favorite/favorite.actions';
@@ -19,7 +18,6 @@ export class JobCard {
   job = input.required<Job>();
   private store = inject(Store);
   private authService = inject(AuthService);
-  private jobSearchService = inject(JobSearchService);
   private router = inject(Router);
   isExpanded = signal(false);
 
@@ -35,8 +33,12 @@ export class JobCard {
       this.router.navigate(['/login']);
       return;
     }
-    this.store.dispatch(FavoriteActions.toggleFavorite({ job: this.job() }));
-    setTimeout(() => this.jobSearchService.loadUserData(), 200);
+    
+    if (this.isFavorite()) {
+      this.store.dispatch(FavoriteActions.removeFavorite({ jobId: this.job().id }));
+    } else {
+      this.store.dispatch(FavoriteActions.addFavorite({ job: this.job() }));
+    }
   }
 
   toggleApply(): void {
@@ -45,6 +47,5 @@ export class JobCard {
       return;
     }
     this.store.dispatch(ApplicationActions.applyToJob({ job: this.job() }));
-    setTimeout(() => this.jobSearchService.loadUserData(), 200);
   }
 }

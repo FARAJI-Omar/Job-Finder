@@ -27,16 +27,32 @@ export const favoritesReducer = createReducer(
     error,
   })),
 
-  // toggle favorite
-  on(FavoriteActions.toggleFavorite, (state) => ({
+  // add favorite
+  on(FavoriteActions.addFavorite, (state) => ({
     ...state,
     error: null,
   })),
-  on(FavoriteActions.toggleFavoriteSuccess, (state) => ({
+  on(FavoriteActions.addFavoriteSuccess, (state, { job }) => ({
+    ...state,
+    favorites: [...state.favorites, job],
+    error: null,
+  })),
+  on(FavoriteActions.addFavoriteFailure, (state, { error }) => ({
+    ...state,
+    error,
+  })),
+
+  // remove favorite
+  on(FavoriteActions.removeFavorite, (state) => ({
     ...state,
     error: null,
   })),
-  on(FavoriteActions.toggleFavoriteFailure, (state, { error }) => ({
+  on(FavoriteActions.removeFavoriteSuccess, (state, { jobId }) => ({
+    ...state,
+    favorites: state.favorites.filter(f => f.id !== jobId),
+    error: null,
+  })),
+  on(FavoriteActions.removeFavoriteFailure, (state, { error }) => ({
     ...state,
     error,
   }))

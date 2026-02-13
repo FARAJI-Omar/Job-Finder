@@ -26,8 +26,8 @@ export class Favorites implements OnInit {
     this.store.dispatch(FavoriteActions.loadFavorites({ page: 1 }));
   }
   
-  removeFavorite(job: any): void {
-    this.store.dispatch(FavoriteActions.toggleFavorite({ job }));
+  removeFavorite(jobId: string): void {
+    this.store.dispatch(FavoriteActions.removeFavorite({ jobId }));
   }
   
   onPageChange(page: number): void {

@@ -1,11 +1,11 @@
 import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
-import { catchError, map, switchMap, of, EMPTY, withLatestFrom } from 'rxjs';
+import { catchError, map, switchMap, of, EMPTY, tap } from 'rxjs';
 import { UserDataService } from '../../services/user-data.service';
 import { AuthService } from '../../services/auth.service';
+import { JobSearchService } from '../../services/job-search.service';
 import * as FavoriteActions from './favorite.actions';
-import { selectFavoritesCurrentPage } from './favorite.selectors';
 import { inject } from '@angular/core/primitives/di';
 
 @Injectable()
@@ -14,6 +14,7 @@ export class FavoriteEffects {
     private store = inject(Store);
     private userDataService = inject(UserDataService);
     private authService = inject(AuthService);
+    private jobSearchService = inject(JobSearchService);
 
 
   loadFavorites$ = createEffect(() =>
@@ -38,39 +39,43 @@ export class FavoriteEffects {
     )
   );
 
-  toggleFavorite$ = createEffect(() =>
+  addFavorite$ = createEffect(() =>
     this.actions$.pipe(
-      ofType(FavoriteActions.toggleFavorite),
+      ofType(FavoriteActions.addFavorite),
       switchMap(({ job }) => {
         const userId = this.authService.getUserId();
         if (!userId) return EMPTY;
-        return this.userDataService.getAllFavorites(userId).pipe(
-          switchMap((favorites) => {
-            const existing = favorites.find((f) => f.id === job.id);
-            if (existing) {
-              return this.userDataService.removeFavorite(userId, job.id).pipe(
-                map(() => FavoriteActions.toggleFavoriteSuccess({ job })),
-                catchError((error) =>
-                  of(
-                    FavoriteActions.toggleFavoriteFailure({
-                      error: error.message || 'Failed to remove favorite',
-                    })
-                  )
-                )
-              );
-            } else {
-              return this.userDataService.addFavorite(userId, job).pipe(
-                map(() => FavoriteActions.toggleFavoriteSuccess({ job })),
-                catchError((error) =>
-                  of(
-                    FavoriteActions.toggleFavoriteFailure({
-                      error: error.message || 'Failed to add favorite',
-                    })
-                  )
-                )
-              );
-            }
-          })
+        return this.userDataService.addFavorite(userId, job).pipe(
+          map(() => FavoriteActions.addFavoriteSuccess({ job })),
+          tap(() => this.jobSearchService.loadUserData()),
+          catchError((error) =>
+            of(
+              FavoriteActions.addFavoriteFailure({
+                error: error.message || 'Failed to add favorite',
+              })
+            )
+          )
+        );
+      })
+    )
+  );
+
+  removeFavorite$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(FavoriteActions.removeFavorite),
+      switchMap(({ jobId }) => {
+        const userId = this.authService.getUserId();
+        if (!userId) return EMPTY;
+        return this.userDataService.removeFavorite(userId, jobId).pipe(
+          map(() => FavoriteActions.removeFavoriteSuccess({ jobId })),
+          tap(() => this.jobSearchService.loadUserData()),
+          catchError((error) =>
+            of(
+              FavoriteActions.removeFavoriteFailure({
+                error: error.message || 'Failed to remove favorite',
+              })
+            )
+          )
         );
       })
     )
