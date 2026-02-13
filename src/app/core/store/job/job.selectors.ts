@@ -35,16 +35,16 @@ export const selectMappedSearchResults = createSelector(
     selectSearchResults,
     selectApplications,
     selectFavorites,
-    (results, favorites, applications) => {return results.map( job => {
-            // Check if this job id exists in the favorites
-            const isFavorite = favorites.some(fav => fav.id === job.id);
+    (results, applications, favorites) => {return results.map( job => {
+            // Check if this job id exists in the applications (applications have offerId)
+            const isApplied = applications.some(app => app.offerId === job.id);
 
-            // Check if this job id exists in the applications 
-            const isApplied = applications.some(app => app.id === job.id);
+            // Check if this job id exists in the favorites (favorites are Job objects)
+            const isFavorite = favorites.some(fav => fav.id === job.id);
 
             return{
                 ...job,
-                ifFavorite: isFavorite,
+                isFavorite: isFavorite,
                 isApplied: isApplied
             };
         });
