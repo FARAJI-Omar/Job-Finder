@@ -9,7 +9,7 @@ export const loadApplications = createAction(
 
 export const loadApplicationsSuccess = createAction(
   '[Applications] Load Applications Success',
-  props<{ applications: Application[]; totalPages: number; currentPage: number }>()
+  props<{ applications: Application[]; totalPages: number; totalItems: number; currentPage: number }>()
 );
 
 export const loadApplicationsFailure = createAction(

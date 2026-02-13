@@ -25,8 +25,8 @@ export const selectIsApplied = (offerId: string) =>
   );
 
 export const selectTotalApplied = createSelector(
-  selectApplications,
-  (applications) => applications.length
+  selectApplicationState,
+  (state) => state.totalItems
 );
 
 export const selectApplicationsCurrentPage = createSelector(

@@ -1,11 +1,12 @@
 import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
-import { catchError, map, switchMap, of, EMPTY, tap } from 'rxjs';
+import { catchError, map, switchMap, of, EMPTY, tap, withLatestFrom } from 'rxjs';
 import { UserDataService } from '../../services/user-data.service';
 import { AuthService } from '../../services/auth.service';
 import { JobSearchService } from '../../services/job-search.service';
 import * as ApplicationActions from './application.actions';
+import { selectApplicationsCurrentPage } from './application.selectors';
 import { inject } from '@angular/core/primitives/di';
 
 @Injectable()
@@ -23,8 +24,8 @@ export class ApplicationEffects {
         const userId = this.authService.getUserId();
         if (!userId) return EMPTY;
         return this.userDataService.getApplications(userId, page).pipe(
-          map(({ data, totalPages }) =>
-            ApplicationActions.loadApplicationsSuccess({ applications: data, totalPages, currentPage: page })
+          map(({ data, totalPages, totalItems }) =>
+            ApplicationActions.loadApplicationsSuccess({ applications: data, totalPages, totalItems, currentPage: page })
           ),
           catchError((error) =>
             of(
@@ -121,6 +122,16 @@ export class ApplicationEffects {
             )
           )
         )
+      )
+    )
+  );
+
+  reloadAfterDelete$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(ApplicationActions.deleteApplicationSuccess),
+      withLatestFrom(this.store.select(selectApplicationsCurrentPage)),
+      map(([, currentPage]) =>
+        ApplicationActions.loadApplications({ page: currentPage })
       )
     )
   );

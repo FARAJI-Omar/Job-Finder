@@ -25,8 +25,8 @@ export const selectIsFavorite = (jobId: string) =>
   );
 
 export const selectTotalFavorites = createSelector(
-  selectFavorites,
-  (favorites) => favorites.length
+  selectFavoriteState,
+  (state) => state.totalItems
 );
 
 export const selectFavoritesCurrentPage = createSelector(

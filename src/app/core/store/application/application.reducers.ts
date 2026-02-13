@@ -13,11 +13,12 @@ export const applicationsReducer = createReducer(
     loading: true,
     error: null,
   })),
-  on(ApplicationActions.loadApplicationsSuccess, (state, { applications, totalPages, currentPage }) => ({
+  on(ApplicationActions.loadApplicationsSuccess, (state, { applications, totalPages, totalItems, currentPage }) => ({
     ...state,
     applications,
     currentPage,
     totalPages,
+    totalItems,
     loading: false,
     error: null,
   })),

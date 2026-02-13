@@ -8,7 +8,7 @@ export const loadFavorites = createAction(
 
 export const loadFavoritesSuccess = createAction(
   '[Favorites] Load Favorites Success',
-  props<{ favorites: Job[]; totalPages: number; currentPage: number }>()
+  props<{ favorites: Job[]; totalPages: number; totalItems: number; currentPage: number }>()
 );
 
 export const loadFavoritesFailure = createAction(

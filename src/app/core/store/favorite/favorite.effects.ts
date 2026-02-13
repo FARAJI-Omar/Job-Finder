@@ -1,11 +1,12 @@
 import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
-import { catchError, map, switchMap, of, EMPTY, tap } from 'rxjs';
+import { catchError, map, switchMap, of, EMPTY, tap, withLatestFrom } from 'rxjs';
 import { UserDataService } from '../../services/user-data.service';
 import { AuthService } from '../../services/auth.service';
 import { JobSearchService } from '../../services/job-search.service';
 import * as FavoriteActions from './favorite.actions';
+import { selectFavoritesCurrentPage } from './favorite.selectors';
 import { inject } from '@angular/core/primitives/di';
 
 @Injectable()
@@ -24,8 +25,8 @@ export class FavoriteEffects {
         const userId = this.authService.getUserId();
         if (!userId) return EMPTY;
         return this.userDataService.getFavorites(userId, page).pipe(
-          map(({ data, totalPages }) =>
-            FavoriteActions.loadFavoritesSuccess({ favorites: data, totalPages, currentPage: page })
+          map(({ data, totalPages, totalItems }) =>
+            FavoriteActions.loadFavoritesSuccess({ favorites: data, totalPages, totalItems, currentPage: page })
           ),
           catchError((error) =>
             of(
@@ -78,6 +79,16 @@ export class FavoriteEffects {
           )
         );
       })
+    )
+  );
+
+  reloadAfterRemove$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(FavoriteActions.removeFavoriteSuccess),
+      withLatestFrom(this.store.select(selectFavoritesCurrentPage)),
+      map(([, currentPage]) =>
+        FavoriteActions.loadFavorites({ page: currentPage })
+      )
     )
   );
 }

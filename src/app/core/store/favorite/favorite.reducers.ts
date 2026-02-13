@@ -13,11 +13,12 @@ export const favoritesReducer = createReducer(
     loading: true,
     error: null,
   })),
-  on(FavoriteActions.loadFavoritesSuccess, (state, { favorites, totalPages, currentPage }) => ({
+  on(FavoriteActions.loadFavoritesSuccess, (state, { favorites, totalPages, totalItems, currentPage }) => ({
     ...state,
     favorites,
     currentPage,
     totalPages,
+    totalItems,
     loading: false,
     error: null,
   })),

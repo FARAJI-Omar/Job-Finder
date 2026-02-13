@@ -19,6 +19,7 @@ interface JsonServerPaginatedResponse<T> {
 export interface PaginatedResult<T> {
   data: T[];
   totalPages: number;
+  totalItems: number;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -40,7 +41,8 @@ export class UserDataService {
     }).pipe(
       map(response => ({
         data: response.data.map(f => this.favoriteToJob(f)),
-        totalPages: response.pages
+        totalPages: response.pages,
+        totalItems: response.items
       }))
     );
   }
@@ -74,7 +76,8 @@ export class UserDataService {
     }).pipe(
       map(response => ({
         data: response.data,
-        totalPages: response.pages
+        totalPages: response.pages,
+        totalItems: response.items
       }))
     );
   }
