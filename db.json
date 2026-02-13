@@ -1,36 +1,318 @@
 {
-    "users": [
-        {
-        "id": "1",
-        "firstName": "John",
-        "lastName": "Doe",
-        "email": "john.doe@example.com",
-        "password": "password123"
-        }
-    ],
-    "favorites": [
-        {
-        "id": "1",
-        "userId": "1",
-        "offerId": "101",
-        "title": "Angular Developer",
-        "company": "Company A",
-        "location": "Casablanca"
-}
-    ],
-    "applications": [
-        {
-        "id": "1",
-        "userId": "1",
-        "offerId": "101",
-        "apiSource": "adzuna",
-        "title": "Développeur Angular",
-        "company": "Entreprise A",
-        "location": "Casablanca",
-        "url": "https://...",
-        "status": "en_attente",
-        "notes": "Candidature envoyée le 10/02/2025. Relancer dans 2 semaines.",
-        "dateAdded": "2026-02-10T10:30:00Z"
-        }
-    ]
+  "users": [
+    {
+      "id": "1",
+      "nom": "Doe",
+      "prenom": "John",
+      "email": "john.doe@example.com",
+      "password": "password123"
+    },
+    {
+      "id": "de53",
+      "prenom": "test",
+      "nom": "test",
+      "email": "test@gmail.com",
+      "password": "123456"
+    },
+    {
+      "id": "370b",
+      "prenom": "Omar",
+      "nom": "faraji",
+      "email": "omar@gmail.com",
+      "password": "123456"
+    },
+    {
+      "id": "db1d",
+      "prenom": "Dignissimos eaque ve",
+      "nom": "Minus modi enim est ",
+      "email": "rehyv@mailinator.com",
+      "password": "Pa$$w0rd!"
+    }
+  ],
+  "favorites": [
+    {
+      "id": "547e",
+      "userId": "370b",
+      "offerId": "857679500",
+      "title": "Supervisory Clinical Laboratory Scientist",
+      "company": "Veterans Health Administration",
+      "location": "Fargo, North Dakota",
+      "dateAdded": "2026-02-13T14:10:44.697Z"
+    },
+    {
+      "id": "03f0",
+      "userId": "370b",
+      "offerId": "857679400",
+      "title": "Supervisory Clinical Laboratory Scientist",
+      "company": "Veterans Health Administration",
+      "location": "Fargo, North Dakota",
+      "dateAdded": "2026-02-13T14:10:45.634Z"
+    },
+    {
+      "id": "8044",
+      "userId": "370b",
+      "offerId": "857680400",
+      "title": "HELICOPTER PILOT (TITLE 32)",
+      "company": "Army National Guard Units",
+      "location": "Kankakee, Illinois",
+      "dateAdded": "2026-02-13T14:11:27.686Z"
+    },
+    {
+      "id": "f4ea",
+      "userId": "370b",
+      "offerId": "854854600",
+      "title": "Recreation Aid",
+      "company": "Commander, Navy Installations Command",
+      "location": "Pensacola, Florida",
+      "dateAdded": "2026-02-13T14:11:28.736Z"
+    },
+    {
+      "id": "52dc",
+      "userId": "370b",
+      "offerId": "857680100",
+      "title": "Supervisory Financial Specialist",
+      "company": "Air Force Materiel Command",
+      "location": "Arlington, Virginia",
+      "dateAdded": "2026-02-13T14:11:29.792Z"
+    },
+    {
+      "id": "ffb0",
+      "userId": "370b",
+      "offerId": "857586700",
+      "title": "Registered Nurse-Clinical Coordinator",
+      "company": "Veterans Health Administration",
+      "location": "Birmingham, Alabama",
+      "dateAdded": "2026-02-13T14:11:32.159Z"
+    },
+    {
+      "id": "d9c9",
+      "userId": "370b",
+      "offerId": "857533100",
+      "title": "Management Analyst",
+      "company": "U.S. Military Entrance Processing Command",
+      "location": "North Chicago, Illinois",
+      "dateAdded": "2026-02-13T14:11:33.314Z"
+    },
+    {
+      "id": "5222",
+      "userId": "370b",
+      "offerId": "857545900",
+      "title": "Management Analyst",
+      "company": "U.S. Military Entrance Processing Command",
+      "location": "North Chicago, Illinois",
+      "dateAdded": "2026-02-13T14:11:35.346Z"
+    },
+    {
+      "id": "29aa",
+      "userId": "370b",
+      "offerId": "857679000",
+      "title": "Recreation Assistant",
+      "company": "Commander, Navy Installations Command",
+      "location": "Mechanicsburg, Pennsylvania",
+      "dateAdded": "2026-02-13T14:11:36.666Z"
+    },
+    {
+      "id": "5b61",
+      "userId": "370b",
+      "offerId": "857683100",
+      "title": "CYS Coordinator",
+      "company": "United States Army Installation Management Command",
+      "location": "Monterey, California",
+      "dateAdded": "2026-02-13T14:20:09.134Z"
+    }
+  ],
+  "applications": [
+    {
+      "id": "6fc1",
+      "userId": "1",
+      "offerId": "722317000",
+      "title": "Resource Analyst",
+      "company": "Central Intelligence Agency",
+      "location": "Washington, District of Columbia",
+      "url": "https://www.usajobs.gov:443/job/722317000",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-10T23:49:38.719Z"
+    },
+    {
+      "id": "b23f",
+      "userId": "1",
+      "offerId": "853046900",
+      "title": "Transportation Security Officer",
+      "company": "Transportation Security Administration",
+      "location": "Juneau, AK ",
+      "url": "https://www.usajobs.gov:443/job/853046900",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-11T10:53:51.199Z"
+    },
+    {
+      "id": "225e",
+      "userId": "de53",
+      "offerId": "833745400",
+      "title": "PUBLIC NOTICE- DEA Criminal Investigators",
+      "company": "Drug Enforcement Administration",
+      "location": "DEA - US Locations",
+      "url": "https://www.usajobs.gov:443/job/833745400",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-11T13:05:26.061Z"
+    },
+    {
+      "id": "490b",
+      "userId": "de53",
+      "offerId": "857286100",
+      "title": "Speech-Language Pathologist",
+      "company": "Veterans Health Administration",
+      "location": "Multiple Locations",
+      "url": "https://www.usajobs.gov:443/job/857286100",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-11T13:27:42.631Z"
+    },
+    {
+      "id": "6954",
+      "userId": "370b",
+      "offerId": "857462600",
+      "title": "Mechanical Engineer",
+      "company": "U.S. Coast Guard",
+      "location": "Glen Burnie, Maryland",
+      "url": "https://www.usajobs.gov:443/job/857462600",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-13T14:08:41.462Z"
+    },
+    {
+      "id": "06c4",
+      "userId": "370b",
+      "offerId": "857678500",
+      "title": "Power Systems Journeyman (Mechanical)",
+      "company": "Bureau of Reclamation",
+      "location": "Yakima, Washington",
+      "url": "https://www.usajobs.gov:443/job/857678500",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-13T14:08:42.146Z"
+    },
+    {
+      "id": "7452",
+      "userId": "370b",
+      "offerId": "857678000",
+      "title": "GENERAL SUPPLY SPECIALIST",
+      "company": "Headquarters, Air Force Reserve Command",
+      "location": "Peterson AFB, Colorado",
+      "url": "https://www.usajobs.gov:443/job/857678000",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-13T14:08:42.958Z"
+    },
+    {
+      "id": "22e1",
+      "userId": "370b",
+      "offerId": "857677500",
+      "title": "HISTORIAN",
+      "company": "Air Education and Training Command",
+      "location": "Laughlin AFB, Texas",
+      "url": "https://www.usajobs.gov:443/job/857677500",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-13T14:08:43.777Z"
+    },
+    {
+      "id": "3081",
+      "userId": "370b",
+      "offerId": "857677600",
+      "title": "PNEUDRAULIC SYSTEMS MECHANIC",
+      "company": "Air Force Global Strike Command",
+      "location": "Warren AFB, Wyoming",
+      "url": "https://www.usajobs.gov:443/job/857677600",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-13T14:08:44.878Z"
+    },
+    {
+      "id": "ecca",
+      "userId": "370b",
+      "offerId": "857676300",
+      "title": "N96 Child and Youth Program Assistant",
+      "company": "Commander, Navy Installations Command",
+      "location": "Annapolis, Maryland",
+      "url": "https://www.usajobs.gov:443/job/857676300",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-13T14:08:47.427Z"
+    },
+    {
+      "id": "8842",
+      "userId": "370b",
+      "offerId": "857676500",
+      "title": "UNIT DEPLOYMENT MANAGER",
+      "company": "Air Mobility Command",
+      "location": "MacDill AFB, Florida",
+      "url": "https://www.usajobs.gov:443/job/857676500",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-13T14:08:47.938Z"
+    },
+    {
+      "id": "3c6c",
+      "userId": "370b",
+      "offerId": "855032100",
+      "title": "Physician (Orthopedic Surgery)",
+      "company": "Veterans Health Administration",
+      "location": "Miami, Florida",
+      "url": "https://www.usajobs.gov:443/job/855032100",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-13T14:08:50.729Z"
+    },
+    {
+      "id": "7726",
+      "userId": "370b",
+      "offerId": "857677400",
+      "title": "Customer Service Analyst",
+      "company": "Department of State - Agency Wide",
+      "location": "Atlanta, Georgia",
+      "url": "https://www.usajobs.gov:443/job/857677400",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-13T14:09:13.817Z"
+    },
+    {
+      "id": "cbef",
+      "userId": "370b",
+      "offerId": "857677200",
+      "title": "Registered Nurse-Outpatient Mental Health",
+      "company": "Veterans Health Administration",
+      "location": "Louisville, Kentucky",
+      "url": "https://www.usajobs.gov:443/job/857677200",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-13T14:09:14.941Z"
+    },
+    {
+      "id": "5079",
+      "userId": "370b",
+      "offerId": "857683100",
+      "title": "CYS Coordinator",
+      "company": "United States Army Installation Management Command",
+      "location": "Monterey, California",
+      "url": "https://www.usajobs.gov:443/job/857683100",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-13T14:20:07.948Z"
+    },
+    {
+      "id": "b6dd",
+      "userId": "370b",
+      "offerId": "857681400",
+      "title": "PROGRAM MANAGER",
+      "company": "Naval Sea Systems Command",
+      "location": "Washington Navy Yard, District of Columbia",
+      "url": "https://www.usajobs.gov:443/job/857681400",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-13T14:20:18.187Z"
+    }
+  ]
 }
