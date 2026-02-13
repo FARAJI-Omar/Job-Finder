@@ -1,15 +1,16 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { selectApplications, selectIsLoadingApplications, selectApplicationError } from '../../../store/application/application.selectors';
+import { selectApplications, selectIsLoadingApplications, selectApplicationError, selectApplicationsCurrentPage, selectApplicationsTotalPages } from '../../../store/application/application.selectors';
 import * as ApplicationActions from '../../../store/application/application.actions';
 import { NgxSkeletonLoaderComponent } from 'ngx-skeleton-loader';
 import { CommonModule } from '@angular/common';
 import { CompanyLogoPipe } from '../../../shared/pipes/company-logo.pipe';
 import { FormsModule } from '@angular/forms';
+import { Pagination } from '../../../shared/components/pagination/pagination';
 
 @Component({
   selector: 'app-applications',
-  imports: [NgxSkeletonLoaderComponent, CommonModule, CompanyLogoPipe, FormsModule],
+  imports: [NgxSkeletonLoaderComponent, CommonModule, CompanyLogoPipe, FormsModule, Pagination],
   templateUrl: './applications.html',
 })
 export class Applications implements OnInit {
@@ -18,6 +19,8 @@ export class Applications implements OnInit {
   applications = this.store.selectSignal(selectApplications);
   isLoading = this.store.selectSignal(selectIsLoadingApplications);
   error = this.store.selectSignal(selectApplicationError);
+  currentPage = this.store.selectSignal(selectApplicationsCurrentPage);
+  totalPages = this.store.selectSignal(selectApplicationsTotalPages);
   
   filterStatus = signal<'all' | 'en_attente' | 'accepté' | 'refusé'>('all');
   
@@ -45,7 +48,7 @@ export class Applications implements OnInit {
   });
   
   ngOnInit(): void {
-    this.store.dispatch(ApplicationActions.loadApplications());
+    this.store.dispatch(ApplicationActions.loadApplications({ page: 1 }));
   }
   
   onFilterChange(event: Event): void {
@@ -65,5 +68,9 @@ export class Applications implements OnInit {
   
   deleteApplication(applicationId: string): void {
     this.store.dispatch(ApplicationActions.deleteApplication({ applicationId }));
+  }
+
+  onPageChange(page: number): void {
+    this.store.dispatch(ApplicationActions.loadApplications({ page }));
   }
 }
