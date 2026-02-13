@@ -1,26 +1,29 @@
 import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { catchError, map, switchMap, of, EMPTY } from 'rxjs';
+import { Store } from '@ngrx/store';
+import { catchError, map, switchMap, of, EMPTY, withLatestFrom } from 'rxjs';
 import { UserDataService } from '../../services/user-data.service';
 import { AuthService } from '../../services/auth.service';
 import * as ApplicationActions from './application.actions';
+import { selectApplicationsCurrentPage } from './application.selectors';
 import { inject } from '@angular/core/primitives/di';
 
 @Injectable()
 export class ApplicationEffects {
   private actions$ = inject(Actions);
+  private store = inject(Store);
   private userDataService = inject(UserDataService);
   private authService = inject(AuthService);
 
   loadApplications$ = createEffect(() =>
     this.actions$.pipe(
       ofType(ApplicationActions.loadApplications),
-      switchMap(() => {
+      switchMap(({ page }) => {
         const userId = this.authService.getUserId();
         if (!userId) return EMPTY;
-        return this.userDataService.getApplications(userId).pipe(
-          map((applications) =>
-            ApplicationActions.loadApplicationsSuccess({ applications })
+        return this.userDataService.getApplications(userId, page).pipe(
+          map(({ data, totalPages }) =>
+            ApplicationActions.loadApplicationsSuccess({ applications: data, totalPages, currentPage: page })
           ),
           catchError((error) =>
             of(
@@ -117,6 +120,22 @@ export class ApplicationEffects {
           )
         )
       )
+    )
+  );
+
+  reloadAfterDelete$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(ApplicationActions.deleteApplicationSuccess),
+      withLatestFrom(this.store.select(selectApplicationsCurrentPage)),
+      map(([, currentPage]) => ApplicationActions.loadApplications({ page: currentPage }))
+    )
+  );
+
+  reloadAfterApply$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(ApplicationActions.applyToJobSuccess),
+      withLatestFrom(this.store.select(selectApplicationsCurrentPage)),
+      map(([, currentPage]) => ApplicationActions.loadApplications({ page: currentPage }))
     )
   );
 }

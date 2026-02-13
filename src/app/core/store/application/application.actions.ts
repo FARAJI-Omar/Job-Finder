@@ -1,15 +1,15 @@
-import { createAction, emptyProps, props } from '@ngrx/store';
+import { createAction, props } from '@ngrx/store';
 import { Job } from '../../models/Job';
 import { Application } from '../../models/Application';
 
 export const loadApplications = createAction(
   '[Applications] Load Applications',
-  emptyProps
+  props<{ page: number }>()
 );
 
 export const loadApplicationsSuccess = createAction(
   '[Applications] Load Applications Success',
-  props<{ applications: Application[] }>()
+  props<{ applications: Application[]; totalPages: number; currentPage: number }>()
 );
 
 export const loadApplicationsFailure = createAction(

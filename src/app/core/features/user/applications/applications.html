@@ -11,7 +11,11 @@
   @if (error()) {
     <div class="mb-6 bg-red-50 border border-red-200 rounded-lg p-4 flex items-start gap-3">
       <svg class="w-5 h-5 text-red-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20">
-        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+        <path
+          fill-rule="evenodd"
+          d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
+          clip-rule="evenodd"
+        />
       </svg>
       <div class="flex-1">
         <h3 class="text-sm font-semibold text-red-800">Erreur</h3>
@@ -26,42 +30,75 @@
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
       @for (item of [1, 2, 3]; track item) {
         <div class="bg-gray-100 rounded-lg p-6">
-          <ngx-skeleton-loader [theme]="{ height: '16px', width: '120px', 'margin-bottom': '8px' }"></ngx-skeleton-loader>
+          <ngx-skeleton-loader
+            [theme]="{ height: '16px', width: '120px', 'margin-bottom': '8px' }"
+          ></ngx-skeleton-loader>
           <ngx-skeleton-loader [theme]="{ height: '36px', width: '60px' }"></ngx-skeleton-loader>
         </div>
       }
     </div>
-    
+
     <!-- Table Skeleton -->
     <div class="bg-white rounded-lg shadow overflow-hidden">
       <div class="bg-gray-100 border-b border-gray-200">
         <div class="grid grid-cols-12 gap-4 px-6 py-3">
-          <div class="col-span-3"><ngx-skeleton-loader [theme]="{ height: '12px', width: '80px' }"></ngx-skeleton-loader></div>
-          <div class="col-span-2"><ngx-skeleton-loader [theme]="{ height: '12px', width: '90px' }"></ngx-skeleton-loader></div>
-          <div class="col-span-2"><ngx-skeleton-loader [theme]="{ height: '12px', width: '60px' }"></ngx-skeleton-loader></div>
-          <div class="col-span-3"><ngx-skeleton-loader [theme]="{ height: '12px', width: '120px' }"></ngx-skeleton-loader></div>
-          <div class="col-span-2"><ngx-skeleton-loader [theme]="{ height: '12px', width: '60px' }"></ngx-skeleton-loader></div>
+          <div class="col-span-3">
+            <ngx-skeleton-loader [theme]="{ height: '12px', width: '80px' }"></ngx-skeleton-loader>
+          </div>
+          <div class="col-span-2">
+            <ngx-skeleton-loader [theme]="{ height: '12px', width: '90px' }"></ngx-skeleton-loader>
+          </div>
+          <div class="col-span-2">
+            <ngx-skeleton-loader [theme]="{ height: '12px', width: '60px' }"></ngx-skeleton-loader>
+          </div>
+          <div class="col-span-3">
+            <ngx-skeleton-loader [theme]="{ height: '12px', width: '120px' }"></ngx-skeleton-loader>
+          </div>
+          <div class="col-span-2">
+            <ngx-skeleton-loader [theme]="{ height: '12px', width: '60px' }"></ngx-skeleton-loader>
+          </div>
         </div>
       </div>
       <div class="divide-y divide-gray-200">
         @for (item of [1, 2, 3, 4, 5]; track item) {
           <div class="grid grid-cols-12 gap-4 px-6 py-4 items-center">
             <div class="col-span-3 flex items-center gap-3">
-              <ngx-skeleton-loader [theme]="{ height: '48px', width: '48px', 'border-radius': '8px' }"></ngx-skeleton-loader>
+              <ngx-skeleton-loader
+                [theme]="{ height: '48px', width: '48px', 'border-radius': '8px' }"
+              ></ngx-skeleton-loader>
               <div class="flex-1">
-                <ngx-skeleton-loader [theme]="{ height: '16px', width: '140px', 'margin-bottom': '4px' }"></ngx-skeleton-loader>
-                <ngx-skeleton-loader [theme]="{ height: '12px', width: '100px' }"></ngx-skeleton-loader>
+                <ngx-skeleton-loader
+                  [theme]="{ height: '16px', width: '140px', 'margin-bottom': '4px' }"
+                ></ngx-skeleton-loader>
+                <ngx-skeleton-loader
+                  [theme]="{ height: '12px', width: '100px' }"
+                ></ngx-skeleton-loader>
               </div>
             </div>
-            <div class="col-span-2"><ngx-skeleton-loader [theme]="{ height: '16px', width: '100px' }"></ngx-skeleton-loader></div>
-            <div class="col-span-2"><ngx-skeleton-loader [theme]="{ height: '32px', width: '100px', 'border-radius': '16px' }"></ngx-skeleton-loader></div>
-            <div class="col-span-3"><ngx-skeleton-loader [theme]="{ height: '32px', width: '100%' }"></ngx-skeleton-loader></div>
-            <div class="col-span-2 flex justify-center"><ngx-skeleton-loader [theme]="{ height: '20px', width: '20px' }"></ngx-skeleton-loader></div>
+            <div class="col-span-2">
+              <ngx-skeleton-loader
+                [theme]="{ height: '16px', width: '100px' }"
+              ></ngx-skeleton-loader>
+            </div>
+            <div class="col-span-2">
+              <ngx-skeleton-loader
+                [theme]="{ height: '32px', width: '100px', 'border-radius': '16px' }"
+              ></ngx-skeleton-loader>
+            </div>
+            <div class="col-span-3">
+              <ngx-skeleton-loader
+                [theme]="{ height: '32px', width: '100%' }"
+              ></ngx-skeleton-loader>
+            </div>
+            <div class="col-span-2 flex justify-center">
+              <ngx-skeleton-loader
+                [theme]="{ height: '20px', width: '20px' }"
+              ></ngx-skeleton-loader>
+            </div>
           </div>
         }
       </div>
     </div>
-
   } @else {
     <!-- Statistics Cards -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
@@ -243,4 +280,11 @@
       </div>
     }
   }
+
+  <!-- Pagination -->
+  <app-pagination
+    [currentPage]="currentPage()"
+    [totalPages]="totalPages()"
+    (pageChange)="onPageChange($event)"
+  />
 </div>

@@ -29,3 +29,12 @@ export const selectTotalApplied = createSelector(
   (applications) => applications.length
 );
 
+export const selectApplicationsCurrentPage = createSelector(
+  selectApplicationState,
+  (state) => state.currentPage
+);
+
+export const selectApplicationsTotalPages = createSelector(
+  selectApplicationState,
+  (state) => state.totalPages
+);

@@ -6,6 +6,20 @@ import { Favorite } from '../models/Favorite';
 import { Application } from '../models/Application';
 import { env } from '../../../env';
 
+interface JsonServerPaginatedResponse<T> {
+  data: T[];
+  pages: number;
+  items: number;
+  first: number;
+  prev: number | null;
+  next: number | null;
+  last: number;
+}
+
+export interface PaginatedResult<T> {
+  data: T[];
+  totalPages: number;
+}
 
 @Injectable({ providedIn: 'root' })
 export class UserDataService {
@@ -13,8 +27,25 @@ export class UserDataService {
 
   private http = inject(HttpClient);
 
-  // favorites 
-  getFavorites(userId: string): Observable<Job[]> {
+  // favorites (paginated)
+  getFavorites(userId: string, page: number = 1): Observable<PaginatedResult<Job>> {
+    const params: any = { 
+      userId, 
+      _page: page, 
+      _per_page: 10
+    };
+    
+    return this.http.get<JsonServerPaginatedResponse<Favorite>>(`${this.jsonServerUrl}/favorites`, {
+      params
+    }).pipe(
+      map(response => ({
+        data: response.data.map(f => this.favoriteToJob(f)),
+        totalPages: response.pages
+      }))
+    );
+  }
+
+  getAllFavorites(userId: string): Observable<Job[]> {
     return this.http.get<Favorite[]>(`${this.jsonServerUrl}/favorites`, {
       params: { userId }
     }).pipe(
@@ -36,8 +67,19 @@ export class UserDataService {
   }
 
 
-  // applications
-  getApplications(userId: string): Observable<Application[]> {
+  // applications (paginated)
+  getApplications(userId: string, page: number = 1): Observable<PaginatedResult<Application>> {
+    return this.http.get<JsonServerPaginatedResponse<Application>>(`${this.jsonServerUrl}/applications`, {
+      params: { userId, _page: page, _per_page: 10 }
+    }).pipe(
+      map(response => ({
+        data: response.data,
+        totalPages: response.pages
+      }))
+    );
+  }
+
+  getAllApplications(userId: string): Observable<Application[]> {
     return this.http.get<Application[]>(`${this.jsonServerUrl}/applications`, {
       params: { userId }
     });

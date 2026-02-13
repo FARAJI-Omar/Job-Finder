@@ -13,9 +13,11 @@ export const favoritesReducer = createReducer(
     loading: true,
     error: null,
   })),
-  on(FavoriteActions.loadFavoritesSuccess, (state, { favorites }) => ({
+  on(FavoriteActions.loadFavoritesSuccess, (state, { favorites, totalPages, currentPage }) => ({
     ...state,
     favorites,
+    currentPage,
+    totalPages,
     loading: false,
     error: null,
   })),
@@ -30,16 +32,10 @@ export const favoritesReducer = createReducer(
     ...state,
     error: null,
   })),
-  on(FavoriteActions.toggleFavoriteSuccess, (state, { job }) => {
-    const isAlreadyFavorite = state.favorites.some((f) => f.id === job.id);
-    return {
-      ...state,
-      favorites: isAlreadyFavorite
-        ? state.favorites.filter((f) => f.id !== job.id)
-        : [...state.favorites, job],
-      error: null,
-    };
-  }),
+  on(FavoriteActions.toggleFavoriteSuccess, (state) => ({
+    ...state,
+    error: null,
+  })),
   on(FavoriteActions.toggleFavoriteFailure, (state, { error }) => ({
     ...state,
     error,
