@@ -24,6 +24,15 @@
     </div>
   }
 
+  <!-- Success Message -->
+  @if (successMessage()) {
+    <app-alert-message
+      [message]="successMessage()"
+      [type]="'success'"
+      (onClose)="successMessage.set('')"
+    />
+  }
+
   <!-- skeleton loader -->
   @if (isLoading()) {
     <div class="bg-white rounded-lg shadow overflow-hidden">
