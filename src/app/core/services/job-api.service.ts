@@ -30,7 +30,7 @@ export class JobApiService {
 
 
         if(keyword){
-            params = params.set('Keyword', keyword)
+            params = params.set('PositionTitle', keyword)
         }
 
         if(location){
