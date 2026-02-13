@@ -3,11 +3,13 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { Job } from '../../../models/Job';
-import * as JobActions from '../../../store/job/job.actions';
 import { AuthService } from '../../../services/auth.service';
 import { TimeAgoPipe } from '../../pipes/time-ago.pipe';
 import { CompanyLogoPipe } from '../../pipes/company-logo.pipe';
-import { selectFavorites, selectApplications } from '../../../store/job/job.selectors';
+import { selectIsFavorite } from '../../../store/favorite/favorite.selectors';
+import { selectIsApplied } from '../../../store/application/application.selectors';
+import * as FavoriteActions from '../../../store/favorite/favorite.actions';
+import * as ApplicationActions from '../../../store/application/application.actions';
 
 @Component({
   selector: 'app-job-card',
@@ -21,11 +23,8 @@ export class JobCard {
   private router = inject(Router);
   isExpanded = signal(false);
 
-  private favorites = this.store.selectSignal(selectFavorites);
-  private applications = this.store.selectSignal(selectApplications);
-
-  isFavorite = computed(() => this.favorites().some(f => f.id === this.job().id));
-  isApplied = computed(() => this.applications().some(a => a.offerId === this.job().id));
+  isFavorite = computed(() => this.store.selectSignal(selectIsFavorite(this.job().id))());
+  isApplied = computed(() => this.store.selectSignal(selectIsApplied(this.job().id))());
 
   toggleExpand(): void {
     this.isExpanded.set(!this.isExpanded());
@@ -36,7 +35,7 @@ export class JobCard {
       this.router.navigate(['/login']);
       return;
     }
-    this.store.dispatch(JobActions.toggleFavorite({ job: this.job() }));
+    this.store.dispatch(FavoriteActions.toggleFavorite({ job: this.job() }));
   }
 
   toggleApply(): void {
@@ -44,6 +43,6 @@ export class JobCard {
       this.router.navigate(['/login']);
       return;
     }
-    this.store.dispatch(JobActions.applyToJob({ job: this.job() }));
+    this.store.dispatch(ApplicationActions.applyToJob({ job: this.job() }));
   }
 }

@@ -1,24 +1,23 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { selectApplications, selectIsLoadingApplications, selectError } from '../../../store/job/job.selectors';
-import * as JobActions from '../../../store/job/job.actions';
-import { Loader } from '../../../shared/components/loader/loader';
+import { selectApplications, selectIsLoadingApplications, selectApplicationError } from '../../../store/application/application.selectors';
+import * as ApplicationActions from '../../../store/application/application.actions';
+import { NgxSkeletonLoaderComponent } from 'ngx-skeleton-loader';
 import { CommonModule } from '@angular/common';
 import { CompanyLogoPipe } from '../../../shared/pipes/company-logo.pipe';
 import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-applications',
-  imports: [Loader, CommonModule, CompanyLogoPipe, FormsModule],
+  imports: [NgxSkeletonLoaderComponent, CommonModule, CompanyLogoPipe, FormsModule],
   templateUrl: './applications.html',
-  styleUrl: './applications.css',
 })
 export class Applications implements OnInit {
   private store = inject(Store);
   
   applications = this.store.selectSignal(selectApplications);
   isLoading = this.store.selectSignal(selectIsLoadingApplications);
-  error = this.store.selectSignal(selectError);
+  error = this.store.selectSignal(selectApplicationError);
   
   filterStatus = signal<'all' | 'en_attente' | 'accepté' | 'refusé'>('all');
   
@@ -46,7 +45,7 @@ export class Applications implements OnInit {
   });
   
   ngOnInit(): void {
-    this.store.dispatch(JobActions.loadApplications());
+    this.store.dispatch(ApplicationActions.loadApplications());
   }
   
   onFilterChange(event: Event): void {
@@ -55,16 +54,16 @@ export class Applications implements OnInit {
   }
   
   onStatusChange(applicationId: string, newStatus: 'en_attente' | 'accepté' | 'refusé'): void {
-    this.store.dispatch(JobActions.updateApplicationStatus({ applicationId, newSatus: newStatus }));
+    this.store.dispatch(ApplicationActions.updateApplicationStatus({ applicationId, newSatus: newStatus }));
   }
   
   onNotesBlur(applicationId: string, notes: string): void {
     if(notes.length > 0){
-      this.store.dispatch(JobActions.updateApplicationNotes({ applicationId, notes: notes.trim() }) );
+      this.store.dispatch(ApplicationActions.updateApplicationNotes({ applicationId, notes: notes.trim() }) );
     }
   }
   
   deleteApplication(applicationId: string): void {
-    this.store.dispatch(JobActions.deleteApplication({ applicationId }));
+    this.store.dispatch(ApplicationActions.deleteApplication({ applicationId }));
   }
 }
