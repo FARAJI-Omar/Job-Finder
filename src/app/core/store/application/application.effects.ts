@@ -1,9 +1,10 @@
 import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
-import { catchError, map, switchMap, of, EMPTY, withLatestFrom } from 'rxjs';
+import { catchError, map, switchMap, of, EMPTY, tap, withLatestFrom } from 'rxjs';
 import { UserDataService } from '../../services/user-data.service';
 import { AuthService } from '../../services/auth.service';
+import { JobSearchService } from '../../services/job-search.service';
 import * as ApplicationActions from './application.actions';
 import { selectApplicationsCurrentPage } from './application.selectors';
 import { inject } from '@angular/core/primitives/di';
@@ -14,6 +15,7 @@ export class ApplicationEffects {
   private store = inject(Store);
   private userDataService = inject(UserDataService);
   private authService = inject(AuthService);
+  private jobSearchService = inject(JobSearchService);
 
   loadApplications$ = createEffect(() =>
     this.actions$.pipe(
@@ -22,8 +24,8 @@ export class ApplicationEffects {
         const userId = this.authService.getUserId();
         if (!userId) return EMPTY;
         return this.userDataService.getApplications(userId, page).pipe(
-          map(({ data, totalPages }) =>
-            ApplicationActions.loadApplicationsSuccess({ applications: data, totalPages, currentPage: page })
+          map(({ data, totalPages, totalItems }) =>
+            ApplicationActions.loadApplicationsSuccess({ applications: data, totalPages, totalItems, currentPage: page })
           ),
           catchError((error) =>
             of(
@@ -47,6 +49,7 @@ export class ApplicationEffects {
           map((application) =>
             ApplicationActions.applyToJobSuccess({ application })
           ),
+          tap(() => this.jobSearchService.loadUserData()),
           catchError((error) =>
             of(
               ApplicationActions.applyToJobFailure({
@@ -127,15 +130,10 @@ export class ApplicationEffects {
     this.actions$.pipe(
       ofType(ApplicationActions.deleteApplicationSuccess),
       withLatestFrom(this.store.select(selectApplicationsCurrentPage)),
-      map(([, currentPage]) => ApplicationActions.loadApplications({ page: currentPage }))
+      map(([, currentPage]) =>
+        ApplicationActions.loadApplications({ page: currentPage })
+      )
     )
   );
 
-  reloadAfterApply$ = createEffect(() =>
-    this.actions$.pipe(
-      ofType(ApplicationActions.applyToJobSuccess),
-      withLatestFrom(this.store.select(selectApplicationsCurrentPage)),
-      map(([, currentPage]) => ApplicationActions.loadApplications({ page: currentPage }))
-    )
-  );
 }

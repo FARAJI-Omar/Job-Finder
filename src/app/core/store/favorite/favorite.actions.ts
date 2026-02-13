@@ -8,7 +8,7 @@ export const loadFavorites = createAction(
 
 export const loadFavoritesSuccess = createAction(
   '[Favorites] Load Favorites Success',
-  props<{ favorites: Job[]; totalPages: number; currentPage: number }>()
+  props<{ favorites: Job[]; totalPages: number; totalItems: number; currentPage: number }>()
 );
 
 export const loadFavoritesFailure = createAction(
@@ -16,17 +16,32 @@ export const loadFavoritesFailure = createAction(
   props<{ error: string }>()
 );
 
-export const toggleFavorite = createAction(
-  '[Favorites] Toggle Favorite',
+export const addFavorite = createAction(
+  '[Favorites] Add Favorite',
   props<{ job: Job }>()
 );
 
-export const toggleFavoriteSuccess = createAction(
-  '[Favorites] Toggle Favorite Success',
+export const addFavoriteSuccess = createAction(
+  '[Favorites] Add Favorite Success',
   props<{ job: Job }>()
 );
 
-export const toggleFavoriteFailure = createAction(
-  '[Favorites] Toggle Favorite Failure',
+export const addFavoriteFailure = createAction(
+  '[Favorites] Add Favorite Failure',
+  props<{ error: string }>()
+);
+
+export const removeFavorite = createAction(
+  '[Favorites] Remove Favorite',
+  props<{ jobId: string }>()
+);
+
+export const removeFavoriteSuccess = createAction(
+  '[Favorites] Remove Favorite Success',
+  props<{ jobId: string }>()
+);
+
+export const removeFavoriteFailure = createAction(
+  '[Favorites] Remove Favorite Failure',
   props<{ error: string }>()
 );

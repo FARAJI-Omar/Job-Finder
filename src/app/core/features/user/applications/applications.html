@@ -24,6 +24,15 @@
     </div>
   }
 
+  <!-- Success Message -->
+  @if (successMessage()) {
+    <app-alert-message
+      [message]="successMessage()"
+      [type]="'success'"
+      (onClose)="successMessage.set('')"
+    />
+  }
+
   <!-- Loading State -->
   @if (isLoading()) {
     <!-- Statistics Cards Skeleton -->

@@ -1,4 +1,4 @@
-import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { map, Observable } from 'rxjs';
 import { Job, UsaJobsResponse} from '../models/Job';
@@ -10,17 +10,13 @@ export interface JobSearchResult {
     totalResults: number;
 }
 
-@Injectable({ providedIn: 'root'})
+@Injectable({ providedIn: 'root'})  
 export class JobApiService {
     private readonly baseUrl = env.base_url;
-    private readonly apiKey = env.api_key;
 
     private http = inject(HttpClient);
 
     getJobs(keyword: string = '', location:string = '', sortBy: string = 'newest', page: number = 1): Observable<JobSearchResult> {
-        const headers = new HttpHeaders()
-        .set('Authorization-Key', this.apiKey);
-
         let params = new HttpParams()
         .set('Page', page)
         .set('ResultsPerPage', 10)
@@ -41,7 +37,7 @@ export class JobApiService {
             params = params.set('LocationName', location)
         }
 
-        return this.http.get<UsaJobsResponse>(this.baseUrl, {headers, params}).pipe(
+        return this.http.get<UsaJobsResponse>(this.baseUrl, { params }).pipe(
             map(response => {
                 const items = response.SearchResult?.SearchResultItems ?? [];
                 const totalResults = response.SearchResult?.SearchResultCountAll ?? 0;

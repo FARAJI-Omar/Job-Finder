@@ -6,8 +6,6 @@ import { Job } from '../../../models/Job';
 import { AuthService } from '../../../services/auth.service';
 import { TimeAgoPipe } from '../../pipes/time-ago.pipe';
 import { CompanyLogoPipe } from '../../pipes/company-logo.pipe';
-import { selectIsFavorite } from '../../../store/favorite/favorite.selectors';
-import { selectIsApplied } from '../../../store/application/application.selectors';
 import * as FavoriteActions from '../../../store/favorite/favorite.actions';
 import * as ApplicationActions from '../../../store/application/application.actions';
 
@@ -23,8 +21,8 @@ export class JobCard {
   private router = inject(Router);
   isExpanded = signal(false);
 
-  isFavorite = computed(() => this.store.selectSignal(selectIsFavorite(this.job().id))());
-  isApplied = computed(() => this.store.selectSignal(selectIsApplied(this.job().id))());
+  isFavorite = computed(() => this.job().isFavorite ?? false);
+  isApplied = computed(() => this.job().isApplied ?? false);
 
   toggleExpand(): void {
     this.isExpanded.set(!this.isExpanded());
@@ -35,7 +33,12 @@ export class JobCard {
       this.router.navigate(['/login']);
       return;
     }
-    this.store.dispatch(FavoriteActions.toggleFavorite({ job: this.job() }));
+    
+    if (this.isFavorite()) {
+      this.store.dispatch(FavoriteActions.removeFavorite({ jobId: this.job().id }));
+    } else {
+      this.store.dispatch(FavoriteActions.addFavorite({ job: this.job() }));
+    }
   }
 
   toggleApply(): void {

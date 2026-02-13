@@ -13,11 +13,12 @@ export const applicationsReducer = createReducer(
     loading: true,
     error: null,
   })),
-  on(ApplicationActions.loadApplicationsSuccess, (state, { applications, totalPages, currentPage }) => ({
+  on(ApplicationActions.loadApplicationsSuccess, (state, { applications, totalPages, totalItems, currentPage }) => ({
     ...state,
     applications,
     currentPage,
     totalPages,
+    totalItems,
     loading: false,
     error: null,
   })),
@@ -42,9 +43,9 @@ export const applicationsReducer = createReducer(
       error: null,
     })
   ),
-  on(ApplicationActions.applyToJobSuccess, (state) => ({
+  on(ApplicationActions.applyToJobSuccess, (state, { application }) => ({
     ...state,
-    // Don't modify array - reloadAfterApply$ effect will fetch updated data
+    applications: [...state.applications, application],
     loading: false,
     error: null,
   })),
@@ -60,8 +61,9 @@ export const applicationsReducer = createReducer(
   })),
 
   // delete application
-  on(ApplicationActions.deleteApplicationSuccess, (state) => ({
+  on(ApplicationActions.deleteApplicationSuccess, (state, { applicationId }) => ({
     ...state,
+    applications: state.applications.filter(app => app.id !== applicationId),
     loading: false,
     error: null,
   })),

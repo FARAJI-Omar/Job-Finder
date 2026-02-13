@@ -24,6 +24,15 @@
     </div>
   }
 
+  <!-- Success Message -->
+  @if (successMessage()) {
+    <app-alert-message
+      [message]="successMessage()"
+      [type]="'success'"
+      (onClose)="successMessage.set('')"
+    />
+  }
+
   <!-- skeleton loader -->
   @if (isLoading()) {
     <div class="bg-white rounded-lg shadow overflow-hidden">
@@ -155,7 +164,7 @@
             <!-- Action -->
             <div class="col-span-2 flex justify-center">
               <button
-                (click)="removeFavorite(job)"
+                (click)="removeFavorite(job.id)"
                 class="text-orange-500 transition-colors focus:outline-none cursor-pointer"
                 title="Retirer des favoris"
               >

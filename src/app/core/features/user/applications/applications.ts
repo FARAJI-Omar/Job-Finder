@@ -1,26 +1,33 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { selectApplications, selectIsLoadingApplications, selectApplicationError, selectApplicationsCurrentPage, selectApplicationsTotalPages } from '../../../store/application/application.selectors';
+import { Actions, ofType } from '@ngrx/effects';
+import { selectApplications, selectIsLoadingApplications, selectApplicationError, selectApplicationsCurrentPage, selectApplicationsTotalPages, selectTotalApplied } from '../../../store/application/application.selectors';
 import * as ApplicationActions from '../../../store/application/application.actions';
 import { NgxSkeletonLoaderComponent } from 'ngx-skeleton-loader';
 import { CommonModule } from '@angular/common';
 import { CompanyLogoPipe } from '../../../shared/pipes/company-logo.pipe';
 import { FormsModule } from '@angular/forms';
 import { Pagination } from '../../../shared/components/pagination/pagination';
+import { AlertMessage } from '../../../shared/components/alert-message/alert-message';
+
 
 @Component({
   selector: 'app-applications',
-  imports: [NgxSkeletonLoaderComponent, CommonModule, CompanyLogoPipe, FormsModule, Pagination],
+  imports: [NgxSkeletonLoaderComponent, CommonModule, CompanyLogoPipe, FormsModule, Pagination, AlertMessage],
   templateUrl: './applications.html',
 })
 export class Applications implements OnInit {
   private store = inject(Store);
+  private actions$ = inject(Actions);
+
   
   applications = this.store.selectSignal(selectApplications);
   isLoading = this.store.selectSignal(selectIsLoadingApplications);
   error = this.store.selectSignal(selectApplicationError);
   currentPage = this.store.selectSignal(selectApplicationsCurrentPage);
   totalPages = this.store.selectSignal(selectApplicationsTotalPages);
+  totalApplied = this.store.selectSignal(selectTotalApplied);
+  successMessage = signal('');
   
   filterStatus = signal<'all' | 'en_attente' | 'accepté' | 'refusé'>('all');
   
@@ -28,7 +35,7 @@ export class Applications implements OnInit {
   stats = computed(() => {
     const apps = this.applications();
     return {
-      total: apps.length,
+      total: this.totalApplied(),
       enAttente: apps.filter(a => a.status === 'en_attente').length,
       accepte: apps.filter(a => a.status === 'accepté').length,
       refuse: apps.filter(a => a.status === 'refusé').length
@@ -49,6 +56,14 @@ export class Applications implements OnInit {
   
   ngOnInit(): void {
     this.store.dispatch(ApplicationActions.loadApplications({ page: 1 }));
+    
+    // Listen for success actions
+    this.actions$.pipe(
+      ofType(ApplicationActions.deleteApplicationSuccess)
+    ).subscribe(() => {
+      this.successMessage.set('Candidature supprimée avec succès');
+      setTimeout(() => this.successMessage.set(''), 2000);
+    });
   }
   
   onFilterChange(event: Event): void {
