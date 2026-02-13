@@ -1,29 +1,21 @@
 <div class="container mx-auto px-4 py-8 max-w-7xl">
   <!-- Header -->
-  <div class="flex justify-between items-center mb-6">
-    <div>
-      <h1 class="text-3xl font-bold text-gray-900">Mes Favoris</h1>
-      <p class="text-gray-600 text-sm mt-1">
-        Gérez et suivez vos progrès dans votre recherche d'emploi.
-      </p>
-    </div>
-
-    <!-- Sort Dropdown -->
-    <select
-      (change)="onSortChange($event)"
-      [value]="sortOrder()"
-      class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 focus:outline-none focus:ring-2 focus:ring-orange-500"
-    >
-      <option value="newest">Le plus récent</option>
-      <option value="oldest">Le plus ancien</option>
-    </select>
+  <div class="mb-6">
+    <h1 class="text-3xl font-bold text-gray-900">Mes Favoris</h1>
+    <p class="text-gray-600 text-sm mt-1">
+      Gérez et suivez vos progrès dans votre recherche d'emploi.
+    </p>
   </div>
 
   <!-- Error Message -->
   @if (error()) {
     <div class="mb-6 bg-red-50 border border-red-200 rounded-lg p-4 flex items-start gap-3">
       <svg class="w-5 h-5 text-red-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20">
-        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+        <path
+          fill-rule="evenodd"
+          d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
+          clip-rule="evenodd"
+        />
       </svg>
       <div class="flex-1">
         <h3 class="text-sm font-semibold text-red-800">Erreur</h3>
@@ -37,24 +29,54 @@
     <div class="bg-white rounded-lg shadow overflow-hidden">
       <div class="bg-gray-100 border-b border-gray-200">
         <div class="grid grid-cols-12 gap-4 px-6 py-3">
-          <div class="col-span-3"><ngx-skeleton-loader [theme]="{ height: '12px', width: '80px' }"></ngx-skeleton-loader></div>
-          <div class="col-span-3"><ngx-skeleton-loader [theme]="{ height: '12px', width: '60px' }"></ngx-skeleton-loader></div>
-          <div class="col-span-2"><ngx-skeleton-loader [theme]="{ height: '12px', width: '90px' }"></ngx-skeleton-loader></div>
-          <div class="col-span-2"><ngx-skeleton-loader [theme]="{ height: '12px', width: '80px' }"></ngx-skeleton-loader></div>
-          <div class="col-span-2"><ngx-skeleton-loader [theme]="{ height: '12px', width: '60px' }"></ngx-skeleton-loader></div>
+          <div class="col-span-3">
+            <ngx-skeleton-loader [theme]="{ height: '12px', width: '80px' }"></ngx-skeleton-loader>
+          </div>
+          <div class="col-span-3">
+            <ngx-skeleton-loader [theme]="{ height: '12px', width: '60px' }"></ngx-skeleton-loader>
+          </div>
+          <div class="col-span-2">
+            <ngx-skeleton-loader [theme]="{ height: '12px', width: '90px' }"></ngx-skeleton-loader>
+          </div>
+          <div class="col-span-2">
+            <ngx-skeleton-loader [theme]="{ height: '12px', width: '80px' }"></ngx-skeleton-loader>
+          </div>
+          <div class="col-span-2">
+            <ngx-skeleton-loader [theme]="{ height: '12px', width: '60px' }"></ngx-skeleton-loader>
+          </div>
         </div>
       </div>
       <div class="divide-y divide-gray-200">
         @for (item of [1, 2, 3, 4, 5]; track item) {
           <div class="grid grid-cols-12 gap-4 px-6 py-4 items-center">
             <div class="col-span-3 flex items-center gap-3">
-              <ngx-skeleton-loader [theme]="{ height: '48px', width: '48px', 'border-radius': '8px' }"></ngx-skeleton-loader>
-              <ngx-skeleton-loader [theme]="{ height: '16px', width: '120px' }"></ngx-skeleton-loader>
+              <ngx-skeleton-loader
+                [theme]="{ height: '48px', width: '48px', 'border-radius': '8px' }"
+              ></ngx-skeleton-loader>
+              <ngx-skeleton-loader
+                [theme]="{ height: '16px', width: '120px' }"
+              ></ngx-skeleton-loader>
             </div>
-            <div class="col-span-3"><ngx-skeleton-loader [theme]="{ height: '16px', width: '150px' }"></ngx-skeleton-loader></div>
-            <div class="col-span-2"><ngx-skeleton-loader [theme]="{ height: '16px', width: '100px' }"></ngx-skeleton-loader></div>
-            <div class="col-span-2"><ngx-skeleton-loader [theme]="{ height: '16px', width: '90px' }"></ngx-skeleton-loader></div>
-            <div class="col-span-2 flex justify-center"><ngx-skeleton-loader [theme]="{ height: '24px', width: '24px', 'border-radius': '50%' }"></ngx-skeleton-loader></div>
+            <div class="col-span-3">
+              <ngx-skeleton-loader
+                [theme]="{ height: '16px', width: '150px' }"
+              ></ngx-skeleton-loader>
+            </div>
+            <div class="col-span-2">
+              <ngx-skeleton-loader
+                [theme]="{ height: '16px', width: '100px' }"
+              ></ngx-skeleton-loader>
+            </div>
+            <div class="col-span-2">
+              <ngx-skeleton-loader
+                [theme]="{ height: '16px', width: '90px' }"
+              ></ngx-skeleton-loader>
+            </div>
+            <div class="col-span-2 flex justify-center">
+              <ngx-skeleton-loader
+                [theme]="{ height: '24px', width: '24px', 'border-radius': '50%' }"
+              ></ngx-skeleton-loader>
+            </div>
           </div>
         }
       </div>
@@ -62,7 +84,7 @@
   }
 
   <!-- Empty State -->
-  @else if (paginatedFavorites().length === 0) {
+  @else if (favorites().length === 0) {
     <div class="text-center py-20">
       <svg
         class="w-24 h-24 mx-auto text-gray-300 mb-4"
@@ -100,7 +122,7 @@
 
       <!-- Table Body -->
       <div class="divide-y divide-gray-200">
-        @for (job of paginatedFavorites(); track job.id) {
+        @for (job of favorites(); track job.id) {
           <div
             class="grid grid-cols-12 gap-4 px-6 py-4 items-center hover:bg-gray-50 transition-colors"
           >
@@ -155,5 +177,12 @@
         }
       </div>
     </div>
+
+    <!-- Pagination -->
+    <app-pagination
+      [currentPage]="currentPage()"
+      [totalPages]="totalPages()"
+      (pageChange)="onPageChange($event)"
+    />
   }
 </div>
