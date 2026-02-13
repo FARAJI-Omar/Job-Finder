@@ -1,14 +1,17 @@
 import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { catchError, map, switchMap, of, EMPTY } from 'rxjs';
+import { Store } from '@ngrx/store';
+import { catchError, map, switchMap, of, EMPTY, withLatestFrom } from 'rxjs';
 import { UserDataService } from '../../services/user-data.service';
 import { AuthService } from '../../services/auth.service';
 import * as FavoriteActions from './favorite.actions';
+import { selectFavoritesCurrentPage } from './favorite.selectors';
 import { inject } from '@angular/core/primitives/di';
 
 @Injectable()
 export class FavoriteEffects {
     private actions$ = inject(Actions);
+    private store = inject(Store);
     private userDataService = inject(UserDataService);
     private authService = inject(AuthService);
 
@@ -16,12 +19,12 @@ export class FavoriteEffects {
   loadFavorites$ = createEffect(() =>
     this.actions$.pipe(
       ofType(FavoriteActions.loadFavorites),
-      switchMap(() => {
+      switchMap(({ page }) => {
         const userId = this.authService.getUserId();
         if (!userId) return EMPTY;
-        return this.userDataService.getFavorites(userId).pipe(
-          map((favorites) =>
-            FavoriteActions.loadFavoritesSuccess({ favorites })
+        return this.userDataService.getFavorites(userId, page).pipe(
+          map(({ data, totalPages }) =>
+            FavoriteActions.loadFavoritesSuccess({ favorites: data, totalPages, currentPage: page })
           ),
           catchError((error) =>
             of(
@@ -41,7 +44,7 @@ export class FavoriteEffects {
       switchMap(({ job }) => {
         const userId = this.authService.getUserId();
         if (!userId) return EMPTY;
-        return this.userDataService.getFavorites(userId).pipe(
+        return this.userDataService.getAllFavorites(userId).pipe(
           switchMap((favorites) => {
             const existing = favorites.find((f) => f.id === job.id);
             if (existing) {

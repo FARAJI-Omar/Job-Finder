@@ -28,3 +28,13 @@ export const selectTotalFavorites = createSelector(
   selectFavorites,
   (favorites) => favorites.length
 );
+
+export const selectFavoritesCurrentPage = createSelector(
+  selectFavoriteState,
+  (state) => state.currentPage
+);
+
+export const selectFavoritesTotalPages = createSelector(
+  selectFavoriteState,
+  (state) => state.totalPages
+);

@@ -1,14 +1,14 @@
-import { createAction, emptyProps, props } from '@ngrx/store';
+import { createAction, props } from '@ngrx/store';
 import { Job } from '../../models/Job';
 
 export const loadFavorites = createAction(
   '[Favorites] Load Favorites',
-  emptyProps
+  props<{ page: number }>()
 );
 
 export const loadFavoritesSuccess = createAction(
   '[Favorites] Load Favorites Success',
-  props<{ favorites: Job[] }>()
+  props<{ favorites: Job[]; totalPages: number; currentPage: number }>()
 );
 
 export const loadFavoritesFailure = createAction(
