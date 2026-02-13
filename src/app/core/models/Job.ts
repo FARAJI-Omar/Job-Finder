@@ -1,13 +1,56 @@
+// USA Jobs API Response
+export interface UsaJobsResponse {
+  SearchResult: {
+    SearchResultCount: number;
+    SearchResultCountAll: number;
+    SearchResultItems: UsaJobsItem[];
+  };
+}
+
+export interface UsaJobsItem {
+  MatchedObjectId: string;
+  MatchedObjectDescriptor: 
+    {
+        PositionTitle: string;
+        OrganizationName: string;
+        PositionLocationDisplay: string;
+        PublicationStartDate: string;
+        PositionURI: string;
+        QualificationSummary: string;
+        PositionRemuneration: 
+        {
+            MinimumRange: string;
+            MaximumRange: string;
+            Description: string;
+        }[];    
+        UserArea: 
+        {
+            Details: 
+            {
+                JobSummary: string;
+            };
+        };
+    };
+}
+
+// Job Search Result
+export interface JobSearchResult {
+  jobs: Job[];
+  totalCount: number;
+}
+
+// Job Model
 export interface Job {
     id: string; 
     title: string;
-    company: {display_name: string};
-    location: {display_name: string};
+    company: string;
+    location: string;
+    date: string;
     description: string;
-    redirect_url: string;
-    salary_min?: number;
-    salary_max?: number;
-    created?: string;
+    minSalary?: string;
+    maxSalary?: string;
+    url: string;
+    QualificationSummary?: string;
 
     apiSource?: string;
     isFavorite?: boolean;
