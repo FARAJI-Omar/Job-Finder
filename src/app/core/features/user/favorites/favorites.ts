@@ -9,10 +9,11 @@ import { CompanyLogoPipe } from '../../../shared/pipes/company-logo.pipe';
 import { TimeAgoPipe } from '../../../shared/pipes/time-ago.pipe';
 import { Pagination } from '../../../shared/components/pagination/pagination';
 import { AlertMessage } from '../../../shared/components/alert-message/alert-message';
+import { ConfirmationDialog } from '../../../shared/components/confirmation-dialog/confirmation-dialog';
 
 @Component({
   selector: 'app-favorites',
-  imports: [NgxSkeletonLoaderComponent, CommonModule, CompanyLogoPipe, TimeAgoPipe, Pagination, AlertMessage],
+  imports: [NgxSkeletonLoaderComponent, CommonModule, CompanyLogoPipe, TimeAgoPipe, Pagination, AlertMessage, ConfirmationDialog],
   templateUrl: './favorites.html',
 })
 export class Favorites implements OnInit {
@@ -25,6 +26,8 @@ export class Favorites implements OnInit {
   currentPage = this.store.selectSignal(selectFavoritesCurrentPage);
   totalPages = this.store.selectSignal(selectFavoritesTotalPages);
   successMessage = signal('');
+  showDeleteDialog = signal(false);
+  jobToRemove = signal<string | null>(null);
   
   ngOnInit(): void {
     this.store.dispatch(FavoriteActions.loadFavorites({ page: 1 }));
@@ -39,7 +42,22 @@ export class Favorites implements OnInit {
   }
   
   removeFavorite(jobId: string): void {
-    this.store.dispatch(FavoriteActions.removeFavorite({ jobId }));
+    this.jobToRemove.set(jobId);
+    this.showDeleteDialog.set(true);
+  }
+
+  confirmRemove(): void {
+    const jobId = this.jobToRemove();
+    if (jobId) {
+      this.store.dispatch(FavoriteActions.removeFavorite({ jobId }));
+    }
+    this.showDeleteDialog.set(false);
+    this.jobToRemove.set(null);
+  }
+
+  cancelRemove(): void {
+    this.showDeleteDialog.set(false);
+    this.jobToRemove.set(null);
   }
   
   onPageChange(page: number): void {

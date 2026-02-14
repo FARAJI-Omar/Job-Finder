@@ -195,3 +195,15 @@
     />
   }
 </div>
+
+<!-- Confirmation Dialog -->
+@if (showDeleteDialog()) {
+  <app-confirmation-dialog
+    [title]="'Retirer des favoris'"
+    [message]="'Êtes-vous sûr de vouloir retirer cette offre de vos favoris ?'"
+    [confirmText]="'Retirer'"
+    [cancelText]="'Annuler'"
+    (onConfirm)="confirmRemove()"
+    (onCancel)="cancelRemove()"
+  />
+}

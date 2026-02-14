@@ -9,11 +9,12 @@ import { CompanyLogoPipe } from '../../../shared/pipes/company-logo.pipe';
 import { FormsModule } from '@angular/forms';
 import { Pagination } from '../../../shared/components/pagination/pagination';
 import { AlertMessage } from '../../../shared/components/alert-message/alert-message';
+import { ConfirmationDialog } from '../../../shared/components/confirmation-dialog/confirmation-dialog';
 
 
 @Component({
   selector: 'app-applications',
-  imports: [NgxSkeletonLoaderComponent, CommonModule, CompanyLogoPipe, FormsModule, Pagination, AlertMessage],
+  imports: [NgxSkeletonLoaderComponent, CommonModule, CompanyLogoPipe, FormsModule, Pagination, AlertMessage, ConfirmationDialog],
   templateUrl: './applications.html',
 })
 export class Applications implements OnInit {
@@ -28,6 +29,8 @@ export class Applications implements OnInit {
   totalPages = this.store.selectSignal(selectApplicationsTotalPages);
   totalApplied = this.store.selectSignal(selectTotalApplied);
   successMessage = signal('');
+  showDeleteDialog = signal(false);
+  applicationToDelete = signal<string | null>(null);
   
   filterStatus = signal<'all' | 'en_attente' | 'accepté' | 'refusé'>('all');
   
@@ -82,7 +85,22 @@ export class Applications implements OnInit {
   }
   
   deleteApplication(applicationId: string): void {
-    this.store.dispatch(ApplicationActions.deleteApplication({ applicationId }));
+    this.applicationToDelete.set(applicationId);
+    this.showDeleteDialog.set(true);
+  }
+
+  confirmDelete(): void {
+    const appId = this.applicationToDelete();
+    if (appId) {
+      this.store.dispatch(ApplicationActions.deleteApplication({ applicationId: appId }));
+    }
+    this.showDeleteDialog.set(false);
+    this.applicationToDelete.set(null);
+  }
+
+  cancelDelete(): void {
+    this.showDeleteDialog.set(false);
+    this.applicationToDelete.set(null);
   }
 
   onPageChange(page: number): void {

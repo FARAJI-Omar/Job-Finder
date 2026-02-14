@@ -297,3 +297,17 @@
     (pageChange)="onPageChange($event)"
   />
 </div>
+
+<!-- Confirmation Dialog -->
+@if (showDeleteDialog()) {
+  <app-confirmation-dialog
+    [title]="'Supprimer la candidature'"
+    [message]="
+      'Êtes-vous sûr de vouloir supprimer cette candidature ? Cette action est irréversible.'
+    "
+    [confirmText]="'Supprimer'"
+    [cancelText]="'Annuler'"
+    (onConfirm)="confirmDelete()"
+    (onCancel)="cancelDelete()"
+  />
+}
