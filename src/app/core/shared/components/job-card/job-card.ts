@@ -8,6 +8,8 @@ import { TimeAgoPipe } from '../../pipes/time-ago.pipe';
 import { CompanyLogoPipe } from '../../pipes/company-logo.pipe';
 import * as FavoriteActions from '../../../store/favorite/favorite.actions';
 import * as ApplicationActions from '../../../store/application/application.actions';
+import { selectFavoriteError } from '../../../store/favorite/favorite.selectors';
+import { selectApplicationError } from '../../../store/application/application.selectors';
 
 @Component({
   selector: 'app-job-card',
@@ -20,6 +22,7 @@ export class JobCard {
   private authService = inject(AuthService);
   private router = inject(Router);
   isExpanded = signal(false);
+  error = this.store.selectSignal(selectFavoriteError) || this.store.selectSignal(selectApplicationError);
 
   isFavorite = computed(() => this.job().isFavorite ?? false);
   isApplied = computed(() => this.job().isApplied ?? false);
