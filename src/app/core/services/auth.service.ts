@@ -28,12 +28,14 @@ export class AuthService {
     }
     
     login(email: string, password: string): Observable<UserDTO | null> {
-      return this.http.get<User[]>(this.apiUrl, { params: { email, password } }).pipe(
+      return this.http.get<User[]>(this.apiUrl, { params: { email } }).pipe(
         map(users => {
-          if (!users.length) {
+          const found = users.find(u => u.password === password);
+          if (!found) {
+            console.log('user not found for: ', { email });
             return null;
           }
-          const dto = this.toDTO(users[0]);
+          const dto = this.toDTO(found);
           this.setUser(dto);
           return dto;
         })
