@@ -145,7 +145,7 @@
           <p class="mt-1 text-xs text-red-500">Le mot de passe est requis</p>
         }
         @if (form.get('password')?.touched && form.get('password')?.hasError('minlength')) {
-          <p class="mt-1 text-xs text-red-500">Minimum 6 caractères</p>
+          <p class="mt-1 text-xs text-red-500">Minimum {{form.get('password')?.getError('minlength')?.requiredLength}} caractères</p>
         }
       </div>
 
