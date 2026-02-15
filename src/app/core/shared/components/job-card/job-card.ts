@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { Job } from '../../../models/Job';
 import { AuthService } from '../../../services/auth.service';
+import { UserDataService } from '../../../services/user-data.service';
 import { TimeAgoPipe } from '../../pipes/time-ago.pipe';
 import { CompanyLogoPipe } from '../../pipes/company-logo.pipe';
 import * as FavoriteActions from '../../../store/favorite/favorite.actions';
@@ -20,6 +21,7 @@ export class JobCard {
   job = input.required<Job>();
   private store = inject(Store);
   private authService = inject(AuthService);
+  private userDataService = inject(UserDataService);
   private router = inject(Router);
   isExpanded = signal(false);
   error = this.store.selectSignal(selectFavoriteError) || this.store.selectSignal(selectApplicationError);
@@ -38,7 +40,13 @@ export class JobCard {
     }
     
     if (this.isFavorite()) {
-      this.store.dispatch(FavoriteActions.removeFavorite({ jobId: this.job().id }));
+      const userId = this.authService.currentUser.id;
+      this.userDataService.getAllFavorites(userId!).subscribe(favs => {
+        const fav = favs.find(f => f.offerId === this.job().id);
+        if (fav?.id) {
+          this.store.dispatch(FavoriteActions.removeFavorite({ favoriteId: fav.id }));
+        }
+      });
     } else {
       this.store.dispatch(FavoriteActions.addFavorite({ job: this.job() }));
     }

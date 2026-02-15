@@ -41,15 +41,15 @@ export class Favorites implements OnInit {
     });
   }
   
-  removeFavorite(jobId: string): void {
-    this.jobToRemove.set(jobId);
+  removeFavorite(favoriteId: string): void {
+    this.jobToRemove.set(favoriteId);
     this.showDeleteDialog.set(true);
   }
 
   confirmRemove(): void {
-    const jobId = this.jobToRemove();
-    if (jobId) {
-      this.store.dispatch(FavoriteActions.removeFavorite({ jobId }));
+    const favoriteId = this.jobToRemove();
+    if (favoriteId) {
+      this.store.dispatch(FavoriteActions.removeFavorite({ favoriteId }));
     }
     this.showDeleteDialog.set(false);
     this.jobToRemove.set(null);

@@ -33,9 +33,9 @@ export const favoritesReducer = createReducer(
     ...state,
     error: null,
   })),
-  on(FavoriteActions.addFavoriteSuccess, (state, { job }) => ({
+  on(FavoriteActions.addFavoriteSuccess, (state, { favorite }) => ({
     ...state,
-    favorites: [...state.favorites, job],
+    favorites: [...state.favorites, favorite],
     error: null,
   })),
   on(FavoriteActions.addFavoriteFailure, (state, { error }) => ({
@@ -48,9 +48,9 @@ export const favoritesReducer = createReducer(
     ...state,
     error: null,
   })),
-  on(FavoriteActions.removeFavoriteSuccess, (state, { jobId }) => ({
+  on(FavoriteActions.removeFavoriteSuccess, (state, { favoriteId }) => ({
     ...state,
-    favorites: state.favorites.filter(f => f.id !== jobId),
+    favorites: state.favorites.filter(f => f.id !== favoriteId),
     error: null,
   })),
   on(FavoriteActions.removeFavoriteFailure, (state, { error }) => ({

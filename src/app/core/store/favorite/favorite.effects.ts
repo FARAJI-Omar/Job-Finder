@@ -47,7 +47,7 @@ export class FavoriteEffects {
         const userId = this.authService.getUserId();
         if (!userId) return EMPTY;
         return this.userDataService.addFavorite(userId, job).pipe(
-          map(() => FavoriteActions.addFavoriteSuccess({ job })),
+          map((favorite) => FavoriteActions.addFavoriteSuccess({ favorite })),
           tap(() => this.jobSearchService.loadUserData()),
           catchError((error) =>
             of(
@@ -64,11 +64,9 @@ export class FavoriteEffects {
   removeFavorite$ = createEffect(() =>
     this.actions$.pipe(
       ofType(FavoriteActions.removeFavorite),
-      switchMap(({ jobId }) => {
-        const userId = this.authService.getUserId();
-        if (!userId) return EMPTY;
-        return this.userDataService.removeFavorite(userId, jobId).pipe(
-          map(() => FavoriteActions.removeFavoriteSuccess({ jobId })),
+      switchMap(({ favoriteId }) =>
+        this.userDataService.removeFavorite(favoriteId).pipe(
+          map(() => FavoriteActions.removeFavoriteSuccess({ favoriteId })),
           tap(() => this.jobSearchService.loadUserData()),
           catchError((error) =>
             of(
@@ -77,8 +75,8 @@ export class FavoriteEffects {
               })
             )
           )
-        );
-      })
+        )
+      )
     )
   );
 

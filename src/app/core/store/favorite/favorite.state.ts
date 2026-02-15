@@ -1,7 +1,7 @@
-import { Job } from '../../models/Job';
+import { Favorite } from '../../models/Favorite';
 
 export interface FavoriteState {
-  favorites: Job[];
+  favorites: Favorite[];
   currentPage: number;
   totalPages: number;
   totalItems: number;

@@ -1,5 +1,6 @@
 import { createAction, props } from '@ngrx/store';
 import { Job } from '../../models/Job';
+import { Favorite } from '../../models/Favorite';
 
 export const loadFavorites = createAction(
   '[Favorites] Load Favorites',
@@ -8,7 +9,7 @@ export const loadFavorites = createAction(
 
 export const loadFavoritesSuccess = createAction(
   '[Favorites] Load Favorites Success',
-  props<{ favorites: Job[]; totalPages: number; totalItems: number; currentPage: number }>()
+  props<{ favorites: Favorite[]; totalPages: number; totalItems: number; currentPage: number }>()
 );
 
 export const loadFavoritesFailure = createAction(
@@ -23,7 +24,7 @@ export const addFavorite = createAction(
 
 export const addFavoriteSuccess = createAction(
   '[Favorites] Add Favorite Success',
-  props<{ job: Job }>()
+  props<{ favorite: Favorite }>()
 );
 
 export const addFavoriteFailure = createAction(
@@ -33,12 +34,12 @@ export const addFavoriteFailure = createAction(
 
 export const removeFavorite = createAction(
   '[Favorites] Remove Favorite',
-  props<{ jobId: string }>()
+  props<{ favoriteId: string }>()
 );
 
 export const removeFavoriteSuccess = createAction(
   '[Favorites] Remove Favorite Success',
-  props<{ jobId: string }>()
+  props<{ favoriteId: string }>()
 );
 
 export const removeFavoriteFailure = createAction(

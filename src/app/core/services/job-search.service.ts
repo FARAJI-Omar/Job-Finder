@@ -46,7 +46,7 @@ export class JobSearchService {
 
     this.userDataService.getAllFavorites(userId).subscribe({
       next: (favorites) => {
-        this.allFavoriteIds.set(new Set(favorites.map(f => f.id)));
+        this.allFavoriteIds.set(new Set(favorites.map(f => f.offerId)));
       },
     });
 

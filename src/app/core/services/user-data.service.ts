@@ -29,7 +29,7 @@ export class UserDataService {
   private http = inject(HttpClient);
 
   // favorites (paginated)
-  getFavorites(userId: string, page: number = 1): Observable<PaginatedResult<Job>> {
+  getFavorites(userId: string, page: number = 1): Observable<PaginatedResult<Favorite>> {
     const params: any = { 
       userId, 
       _page: page, 
@@ -40,32 +40,25 @@ export class UserDataService {
       params
     }).pipe(
       map(response => ({
-        data: response.data.map(f => this.favoriteToJob(f)),
+        data: response.data,
         totalPages: response.pages,
         totalItems: response.items
       }))
     );
   }
 
-  getAllFavorites(userId: string): Observable<Job[]> {
+  getAllFavorites(userId: string): Observable<Favorite[]> {
     return this.http.get<Favorite[]>(`${this.jsonServerUrl}/favorites`, {
       params: { userId }
-    }).pipe(
-      map(favs => favs.map(f => this.favoriteToJob(f)))
-    );
+    });
   }
 
   addFavorite(userId: string, job: Job): Observable<Favorite> {
     return this.http.post<Favorite>(`${this.jsonServerUrl}/favorites`, this.jobToFavorite(userId, job));
   }
 
-  removeFavorite(userId: string, jobId: string): Observable<void> {
-    return this.http.get<Favorite[]>(`${this.jsonServerUrl}/favorites`, {
-      params: { userId, offerId: jobId }
-    }).pipe(
-      map(favs => favs[0]),
-      switchMap(fav => this.http.delete<void>(`${this.jsonServerUrl}/favorites/${fav.id}`))
-    );
+  removeFavorite(favoriteId: string): Observable<void> {
+    return this.http.delete<void>(`${this.jsonServerUrl}/favorites/${favoriteId}`);
   }
 
 
