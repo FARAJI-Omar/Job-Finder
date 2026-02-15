@@ -30,6 +30,7 @@
     "@angular/router": "^20.3.0",
     "@ngrx/effects": "^20.1.0",
     "@ngrx/store": "^20.1.0",
+    "@ngrx/store-devtools": "^21.0.1",
     "@primeng/themes": "^21.0.4",
     "@primeuix/themes": "^2.0.3",
     "@tailwindcss/postcss": "^4.1.18",
