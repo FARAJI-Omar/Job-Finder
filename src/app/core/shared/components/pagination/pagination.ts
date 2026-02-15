@@ -12,16 +12,14 @@ export class Pagination {
   pageChange = output<number>();
 
   goToPrevious(): void {
-    const page = this.currentPage();
-    if (page > 1) {
-      this.pageChange.emit(page - 1);
+    if (this.currentPage() > 1) {
+      this.pageChange.emit(this.currentPage() - 1);
     }
   }
 
   goToNext(): void {
-    const page = this.currentPage();
-    if (page < this.totalPages()) {
-      this.pageChange.emit(page + 1);
+    if (this.currentPage() < this.totalPages()) {
+      this.pageChange.emit(this.currentPage() + 1);
     }
   }
 }
