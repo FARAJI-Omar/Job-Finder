@@ -63,9 +63,9 @@ export class AuthService {
     }
     
     deleteAccount(userId: string, password: string): Observable<boolean> {
-      return this.http.get<User[]>(this.apiUrl, { params: { id: userId, password } }).pipe(
-        map(users => {
-          if (users.length > 0) {
+      return this.http.get<User>(`${this.apiUrl}/${userId}`).pipe(
+        map(user => {
+          if (user && user.password === password) {
             this.http.delete(`${this.apiUrl}/${userId}`).subscribe(() => {
               this.logout();
             });
