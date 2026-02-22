@@ -1,7 +1,7 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { Actions, ofType } from '@ngrx/effects';
-import { selectFavorites, selectIsLoadingFavorites, selectFavoriteError, selectFavoritesCurrentPage, selectFavoritesTotalPages } from '../../../store/favorite/favorite.selectors';
+import { selectFavorites, selectIsLoadingFavorites, selectFavoriteError, selectFavoritesCurrentPage, selectFavoritesTotalPages, selectTotalFavorites } from '../../../store/favorite/favorite.selectors';
 import * as FavoriteActions from '../../../store/favorite/favorite.actions';
 import { NgxSkeletonLoaderComponent } from 'ngx-skeleton-loader';
 import { CommonModule } from '@angular/common';
@@ -28,6 +28,8 @@ export class Favorites implements OnInit {
   successMessage = signal('');
   showDeleteDialog = signal(false);
   jobToRemove = signal<string | null>(null);
+
+  totalFavorites  = this.store.selectSignal(selectTotalFavorites);
   
   ngOnInit(): void {
     this.store.dispatch(FavoriteActions.loadFavorites({ page: 1 }));

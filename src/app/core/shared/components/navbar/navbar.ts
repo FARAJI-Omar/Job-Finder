@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { AuthService } from '../../../services/auth.service';
+import { ThemeService } from '../../../services/theme.service';
 
 @Component({
   selector: 'app-navbar',
@@ -11,8 +12,11 @@ import { AuthService } from '../../../services/auth.service';
 })
 export class Navbar {
   private authService = inject(AuthService);
+  private themeService = inject(ThemeService);
 
   currentUser = toSignal(this.authService.currentUser$, { initialValue: this.authService.currentUser });
+
+  isDark = toSignal(this.themeService.isDark$, { initialValue: this.themeService.isDark });
 
   isMenuOpen = false;
   isUserMenuOpen = false;
@@ -28,5 +32,9 @@ export class Navbar {
   logout() {
     this.isUserMenuOpen = false;
     this.authService.logout();
+  }
+
+  toggleTheme() {
+    this.themeService.toggle();
   }
 }

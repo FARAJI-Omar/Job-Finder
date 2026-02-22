@@ -6,7 +6,7 @@
     </h1>
 
     <!-- Search Bar -->
-    <div class="bg-orange-50 rounded-xl shadow-md p-6">
+    <div class="bg-orange-50 dark:bg-gray-800 rounded-xl shadow-md p-6">
       <div class="flex flex-col md:flex-row gap-4 items-center">
         <!-- Job Search Input -->
         <div class="flex-1 w-full relative">
@@ -30,7 +30,7 @@
             placeholder="titre d'emploi"
             [formControl]="searchKeywordControl"
             (keyup.enter)="onSearch()"
-            class="w-full pl-10 pr-4 py-2 border text-gray-500 bg-white border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-orange-500 focus:border-transparent"
+            class="w-full pl-10 pr-4 py-2 border text-gray-500 dark:text-gray-300 bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-1 focus:ring-orange-500 focus:border-transparent"
           />
         </div>
 
@@ -65,7 +65,7 @@
             placeholder="Ville, Pays, ou région"
             [formControl]="locationControl"
             (keyup.enter)="onSearch()"
-            class="w-full pl-10 pr-4 py-2 bg-white text-gray-500 border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-orange-500 focus:border-transparent"
+            class="w-full pl-10 pr-4 py-2 bg-white dark:bg-gray-700 text-gray-500 dark:text-gray-300 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-1 focus:ring-orange-500 focus:border-transparent"
           />
         </div>
 

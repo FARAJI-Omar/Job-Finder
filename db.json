@@ -17,7 +17,7 @@
     {
       "id": "370b",
       "prenom": "Omar",
-      "nom": "faraji",
+      "nom": "faraj",
       "email": "omar@gmail.com",
       "password": "123456"
     },
@@ -27,45 +27,23 @@
       "nom": "Minus modi enim est ",
       "email": "rehyv@mailinator.com",
       "password": "Pa$$w0rd!"
+    },
+    {
+      "id": "93e1",
+      "prenom": "omar",
+      "nom": "test",
+      "email": "omar2@gmail.com",
+      "password": "123456"
+    },
+    {
+      "id": "ec2b",
+      "prenom": "omar",
+      "nom": "test2",
+      "email": "omartest@gmail.com",
+      "password": "123456"
     }
   ],
   "favorites": [
-    {
-      "id": "547e",
-      "userId": "370b",
-      "offerId": "857679500",
-      "title": "Supervisory Clinical Laboratory Scientist",
-      "company": "Veterans Health Administration",
-      "location": "Fargo, North Dakota",
-      "dateAdded": "2026-02-13T14:10:44.697Z"
-    },
-    {
-      "id": "03f0",
-      "userId": "370b",
-      "offerId": "857679400",
-      "title": "Supervisory Clinical Laboratory Scientist",
-      "company": "Veterans Health Administration",
-      "location": "Fargo, North Dakota",
-      "dateAdded": "2026-02-13T14:10:45.634Z"
-    },
-    {
-      "id": "8044",
-      "userId": "370b",
-      "offerId": "857680400",
-      "title": "HELICOPTER PILOT (TITLE 32)",
-      "company": "Army National Guard Units",
-      "location": "Kankakee, Illinois",
-      "dateAdded": "2026-02-13T14:11:27.686Z"
-    },
-    {
-      "id": "f4ea",
-      "userId": "370b",
-      "offerId": "854854600",
-      "title": "Recreation Aid",
-      "company": "Commander, Navy Installations Command",
-      "location": "Pensacola, Florida",
-      "dateAdded": "2026-02-13T14:11:28.736Z"
-    },
     {
       "id": "52dc",
       "userId": "370b",
@@ -83,15 +61,6 @@
       "company": "Veterans Health Administration",
       "location": "Birmingham, Alabama",
       "dateAdded": "2026-02-13T14:11:32.159Z"
-    },
-    {
-      "id": "d9c9",
-      "userId": "370b",
-      "offerId": "857533100",
-      "title": "Management Analyst",
-      "company": "U.S. Military Entrance Processing Command",
-      "location": "North Chicago, Illinois",
-      "dateAdded": "2026-02-13T14:11:33.314Z"
     },
     {
       "id": "5222",
@@ -119,6 +88,195 @@
       "company": "United States Army Installation Management Command",
       "location": "Monterey, California",
       "dateAdded": "2026-02-13T14:20:09.134Z"
+    },
+    {
+      "id": "f079",
+      "userId": "370b",
+      "offerId": "857811600",
+      "title": "Instructional Systems Specialist",
+      "company": "Joint Activities",
+      "location": "Oberammergau, Germany",
+      "dateAdded": "2026-02-17T09:23:31.960Z"
+    },
+    {
+      "id": "5ec1",
+      "userId": "370b",
+      "offerId": "857810900",
+      "title": "Clinical Psychologist (Behavioral Health Consultant)",
+      "company": "Military Treatment Facilities under DHA",
+      "location": "Alconbury, United Kingdom",
+      "dateAdded": "2026-02-17T09:23:32.967Z"
+    },
+    {
+      "id": "df4f",
+      "userId": "370b",
+      "offerId": "855833900",
+      "title": "Child and Youth Program Leader",
+      "company": "Commander, Navy Installations Command",
+      "location": "Sasebo, Japan",
+      "dateAdded": "2026-02-17T09:23:34.126Z"
+    },
+    {
+      "id": "9157",
+      "userId": "93e1",
+      "offerId": "857812000",
+      "title": "Operations Assistant NF-02",
+      "company": "United States Army Installation Management Command",
+      "location": "Ansbach, Germany",
+      "dateAdded": "2026-02-17T10:08:01.425Z"
+    },
+    {
+      "id": "f101",
+      "userId": "93e1",
+      "offerId": "857812000",
+      "title": "Operations Assistant NF-02",
+      "company": "United States Army Installation Management Command",
+      "location": "Ansbach, Germany",
+      "dateAdded": "2026-02-17T10:09:00.874Z"
+    },
+    {
+      "id": "802d",
+      "userId": "370b",
+      "offerId": "837640600",
+      "title": "Law Student Research Assistant",
+      "company": "Judicial Branch - Agency Wide",
+      "location": "Washington, District of Columbia",
+      "dateAdded": "2026-02-17T10:12:17.581Z"
+    },
+    {
+      "id": "a074",
+      "userId": "370b",
+      "offerId": "858158200",
+      "title": "Nurse Practitioner- Urology",
+      "company": "Veterans Health Administration",
+      "location": "Lake City, Florida",
+      "dateAdded": "2026-02-19T13:33:48.142Z"
+    },
+    {
+      "id": "809a",
+      "userId": "370b",
+      "offerId": "834568200",
+      "title": "U.S. Probation Officer",
+      "company": "U.S. Courts",
+      "location": "Multiple Locations",
+      "dateAdded": "2026-02-19T13:34:06.743Z"
+    },
+    {
+      "id": "ec6a",
+      "userId": null,
+      "offerId": "858159100",
+      "title": "Nurse Practitioner- Urology",
+      "company": "Veterans Health Administration",
+      "location": "Tallahassee, Florida",
+      "dateAdded": "2026-02-19T13:40:00.462Z"
+    },
+    {
+      "id": "6a7e",
+      "userId": "ec2b",
+      "offerId": "858475800",
+      "title": "Recreation Aid (Lifeguard)",
+      "company": "Air Education and Training Command",
+      "location": "Fort Sam Houston, Texas",
+      "dateAdded": "2026-02-22T20:56:12.005Z"
+    },
+    {
+      "id": "cf36",
+      "userId": "ec2b",
+      "offerId": "857070900",
+      "title": "Aviation Safety Technician",
+      "company": "Federal Aviation Administration",
+      "location": "Anchorage, Alaska",
+      "dateAdded": "2026-02-22T20:56:16.382Z"
+    },
+    {
+      "id": "8f87",
+      "userId": "ec2b",
+      "offerId": "857870900",
+      "title": "Supervisory Air Traffic Control Specialist  (Operations Supervisor)",
+      "company": "Federal Aviation Administration",
+      "location": "Sanford, Florida",
+      "dateAdded": "2026-02-22T20:56:17.520Z"
+    },
+    {
+      "id": "9912",
+      "userId": "ec2b",
+      "offerId": "858166300",
+      "title": "SUPPLY TECHNICIAN",
+      "company": "Naval Supply Systems Command",
+      "location": "Naval Air Station Patuxent River, Maryland",
+      "dateAdded": "2026-02-22T20:56:18.444Z"
+    },
+    {
+      "id": "1d83",
+      "userId": "ec2b",
+      "offerId": "858161000",
+      "title": "Registered Nurse - Assistant Nurse Manager - EDRP Authorized",
+      "company": "Veterans Health Administration",
+      "location": "Multiple Locations",
+      "dateAdded": "2026-02-22T20:56:19.362Z"
+    },
+    {
+      "id": "5a98",
+      "userId": "ec2b",
+      "offerId": "858172700",
+      "title": "Nurse (Ambulatory Care)",
+      "company": "Military Treatment Facilities under DHA",
+      "location": "El Segundo, California",
+      "dateAdded": "2026-02-22T20:56:20.625Z"
+    },
+    {
+      "id": "f795",
+      "userId": "ec2b",
+      "offerId": "858189100",
+      "title": "Supervisory Nurse (Clinical/Perioperative)",
+      "company": "Military Treatment Facilities under DHA",
+      "location": "Fort Hood, Texas",
+      "dateAdded": "2026-02-22T20:56:21.630Z"
+    },
+    {
+      "id": "8e3e",
+      "userId": "ec2b",
+      "offerId": "858203600",
+      "title": "SUPERVISORY OPERATIONS PROGRAM MANAGER",
+      "company": "Immediate Office of the Chief of Naval Operations",
+      "location": "Camp H.M. Smith Marine Corp Base, Hawaii",
+      "dateAdded": "2026-02-22T20:56:22.338Z"
+    },
+    {
+      "id": "c173",
+      "userId": "ec2b",
+      "offerId": "858330800",
+      "title": "Instructor JROTC (Officer Air Force)",
+      "company": "Department of Defense Education Activity",
+      "location": "Brunssum, Netherlands",
+      "dateAdded": "2026-02-22T20:56:25.338Z"
+    },
+    {
+      "id": "379f",
+      "userId": "ec2b",
+      "offerId": "858328700",
+      "title": "Supervisory Air Traffic Control Specialist  (Operations Supervisor)",
+      "company": "Federal Aviation Administration",
+      "location": "Fort Lauderdale, Florida",
+      "dateAdded": "2026-02-22T20:56:26.377Z"
+    },
+    {
+      "id": "b6ba",
+      "userId": "370b",
+      "offerId": "858478300",
+      "title": "Recreation Aid (Lifeguard/WSI)",
+      "company": "Air Education and Training Command",
+      "location": "Fort Sam Houston, Texas",
+      "dateAdded": "2026-02-22T22:22:15.657Z"
+    },
+    {
+      "id": "f8fe",
+      "userId": "370b",
+      "offerId": "858475800",
+      "title": "Recreation Aid (Lifeguard)",
+      "company": "Air Education and Training Command",
+      "location": "Fort Sam Houston, Texas",
+      "dateAdded": "2026-02-22T22:23:50.901Z"
     }
   ],
   "applications": [
@@ -171,54 +329,6 @@
       "dateAdded": "2026-02-11T13:27:42.631Z"
     },
     {
-      "id": "6954",
-      "userId": "370b",
-      "offerId": "857462600",
-      "title": "Mechanical Engineer",
-      "company": "U.S. Coast Guard",
-      "location": "Glen Burnie, Maryland",
-      "url": "https://www.usajobs.gov:443/job/857462600",
-      "status": "en_attente",
-      "notes": "",
-      "dateAdded": "2026-02-13T14:08:41.462Z"
-    },
-    {
-      "id": "06c4",
-      "userId": "370b",
-      "offerId": "857678500",
-      "title": "Power Systems Journeyman (Mechanical)",
-      "company": "Bureau of Reclamation",
-      "location": "Yakima, Washington",
-      "url": "https://www.usajobs.gov:443/job/857678500",
-      "status": "en_attente",
-      "notes": "",
-      "dateAdded": "2026-02-13T14:08:42.146Z"
-    },
-    {
-      "id": "7452",
-      "userId": "370b",
-      "offerId": "857678000",
-      "title": "GENERAL SUPPLY SPECIALIST",
-      "company": "Headquarters, Air Force Reserve Command",
-      "location": "Peterson AFB, Colorado",
-      "url": "https://www.usajobs.gov:443/job/857678000",
-      "status": "en_attente",
-      "notes": "",
-      "dateAdded": "2026-02-13T14:08:42.958Z"
-    },
-    {
-      "id": "22e1",
-      "userId": "370b",
-      "offerId": "857677500",
-      "title": "HISTORIAN",
-      "company": "Air Education and Training Command",
-      "location": "Laughlin AFB, Texas",
-      "url": "https://www.usajobs.gov:443/job/857677500",
-      "status": "en_attente",
-      "notes": "",
-      "dateAdded": "2026-02-13T14:08:43.777Z"
-    },
-    {
       "id": "3081",
       "userId": "370b",
       "offerId": "857677600",
@@ -226,33 +336,9 @@
       "company": "Air Force Global Strike Command",
       "location": "Warren AFB, Wyoming",
       "url": "https://www.usajobs.gov:443/job/857677600",
-      "status": "en_attente",
+      "status": "refusé",
       "notes": "",
       "dateAdded": "2026-02-13T14:08:44.878Z"
-    },
-    {
-      "id": "ecca",
-      "userId": "370b",
-      "offerId": "857676300",
-      "title": "N96 Child and Youth Program Assistant",
-      "company": "Commander, Navy Installations Command",
-      "location": "Annapolis, Maryland",
-      "url": "https://www.usajobs.gov:443/job/857676300",
-      "status": "en_attente",
-      "notes": "",
-      "dateAdded": "2026-02-13T14:08:47.427Z"
-    },
-    {
-      "id": "8842",
-      "userId": "370b",
-      "offerId": "857676500",
-      "title": "UNIT DEPLOYMENT MANAGER",
-      "company": "Air Mobility Command",
-      "location": "MacDill AFB, Florida",
-      "url": "https://www.usajobs.gov:443/job/857676500",
-      "status": "en_attente",
-      "notes": "",
-      "dateAdded": "2026-02-13T14:08:47.938Z"
     },
     {
       "id": "3c6c",
@@ -262,7 +348,7 @@
       "company": "Veterans Health Administration",
       "location": "Miami, Florida",
       "url": "https://www.usajobs.gov:443/job/855032100",
-      "status": "en_attente",
+      "status": "accepté",
       "notes": "",
       "dateAdded": "2026-02-13T14:08:50.729Z"
     },
@@ -286,7 +372,7 @@
       "company": "Veterans Health Administration",
       "location": "Louisville, Kentucky",
       "url": "https://www.usajobs.gov:443/job/857677200",
-      "status": "en_attente",
+      "status": "accepté",
       "notes": "",
       "dateAdded": "2026-02-13T14:09:14.941Z"
     },
@@ -313,6 +399,378 @@
       "status": "en_attente",
       "notes": "",
       "dateAdded": "2026-02-13T14:20:18.187Z"
+    },
+    {
+      "id": "39c4",
+      "userId": "370b",
+      "offerId": "857811600",
+      "title": "Instructional Systems Specialist",
+      "company": "Joint Activities",
+      "location": "Oberammergau, Germany",
+      "url": "https://www.usajobs.gov:443/job/857811600",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-17T09:23:31.154Z"
+    },
+    {
+      "id": "9777",
+      "userId": "370b",
+      "offerId": "855833900",
+      "title": "Child and Youth Program Leader",
+      "company": "Commander, Navy Installations Command",
+      "location": "Sasebo, Japan",
+      "url": "https://www.usajobs.gov:443/job/855833900",
+      "status": "en_attente",
+      "notes": "d",
+      "dateAdded": "2026-02-17T09:23:35.640Z"
+    },
+    {
+      "id": "d2d2",
+      "userId": "370b",
+      "offerId": "857810900",
+      "title": "Clinical Psychologist (Behavioral Health Consultant)",
+      "company": "Military Treatment Facilities under DHA",
+      "location": "Alconbury, United Kingdom",
+      "url": "https://www.usajobs.gov:443/job/857810900",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-17T09:23:36.482Z"
+    },
+    {
+      "id": "c8ad",
+      "userId": "370b",
+      "offerId": "856081600",
+      "title": "Investigative Program Specialist (POLYGRAPH EXAMINER)",
+      "company": "Customs and Border Protection",
+      "location": "Fort Jackson, South Carolina",
+      "url": "https://www.usajobs.gov:443/job/856081600",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-17T09:23:38.542Z"
+    },
+    {
+      "id": "e25c",
+      "userId": "93e1",
+      "offerId": "857812000",
+      "title": "Operations Assistant NF-02",
+      "company": "United States Army Installation Management Command",
+      "location": "Ansbach, Germany",
+      "url": "https://www.usajobs.gov:443/job/857812000",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-17T10:07:59.854Z"
+    },
+    {
+      "id": "c3fe",
+      "userId": "370b",
+      "offerId": "857812000",
+      "title": "Operations Assistant NF-02",
+      "company": "United States Army Installation Management Command",
+      "location": "Ansbach, Germany",
+      "url": "https://www.usajobs.gov:443/job/857812000",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-17T10:09:16.026Z"
+    },
+    {
+      "id": "0393",
+      "userId": "370b",
+      "offerId": "856477100",
+      "title": "Acquisition Key Billet - Product Manager or Acquisition Director",
+      "company": "U.S. Army Acquisition Support Center",
+      "location": "Multiple Locations",
+      "url": "https://www.usajobs.gov:443/job/856477100",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-17T10:09:49.038Z"
+    },
+    {
+      "id": "d059",
+      "userId": "370b",
+      "offerId": "856477900",
+      "title": "Acquisition Key Billet - Project Manager or Acquisition Director",
+      "company": "U.S. Army Acquisition Support Center",
+      "location": "Multiple Locations",
+      "url": "https://www.usajobs.gov:443/job/856477900",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-17T10:09:49.864Z"
+    },
+    {
+      "id": "d908",
+      "userId": "370b",
+      "offerId": "837640600",
+      "title": "Law Student Research Assistant",
+      "company": "Judicial Branch - Agency Wide",
+      "location": "Washington, District of Columbia",
+      "url": "https://www.usajobs.gov:443/job/837640600",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-17T10:12:16.868Z"
+    },
+    {
+      "id": "92c4",
+      "userId": "370b",
+      "offerId": "837605300",
+      "title": "Administrative Support I",
+      "company": "U.S. Courts",
+      "location": "Jackson, Mississippi",
+      "url": "https://www.usajobs.gov:443/job/837605300",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-17T10:12:18.077Z"
+    },
+    {
+      "id": "ebdf",
+      "userId": "370b",
+      "offerId": "833745400",
+      "title": "PUBLIC NOTICE- DEA Criminal Investigators",
+      "company": "Drug Enforcement Administration",
+      "location": "DEA - US Locations",
+      "url": "https://www.usajobs.gov:443/job/833745400",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-17T10:12:32.225Z"
+    },
+    {
+      "id": "5fe9",
+      "userId": "370b",
+      "offerId": "858158100",
+      "title": "FOOD SERVICE WORKER",
+      "company": "Air Combat Command",
+      "location": "Shaw AFB, South Carolina",
+      "url": "https://www.usajobs.gov:443/job/858158100",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-19T13:33:50.858Z"
+    },
+    {
+      "id": "c9dc",
+      "userId": null,
+      "offerId": "858159100",
+      "title": "Nurse Practitioner- Urology",
+      "company": "Veterans Health Administration",
+      "location": "Tallahassee, Florida",
+      "url": "https://www.usajobs.gov:443/job/858159100",
+      "status": "accepté",
+      "notes": "entretien à 14h",
+      "dateAdded": "2026-02-19T13:38:35.102Z"
+    },
+    {
+      "id": "8478",
+      "userId": null,
+      "offerId": "858084600",
+      "title": "Licensed Practical Nurse",
+      "company": "Veterans Health Administration",
+      "location": "Miami, Florida",
+      "url": "https://www.usajobs.gov:443/job/858084600",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-19T13:38:42.959Z"
+    },
+    {
+      "id": "9276",
+      "userId": "ec2b",
+      "offerId": "857295000",
+      "title": "Registered Nurse-Nurse Manager",
+      "company": "Veterans Health Administration",
+      "location": "Cleveland, Ohio",
+      "url": "https://www.usajobs.gov:443/job/857295000",
+      "status": "accepté",
+      "notes": "entretien à 14h",
+      "dateAdded": "2026-02-19T13:42:51.872Z"
+    },
+    {
+      "id": "37af",
+      "userId": "ec2b",
+      "offerId": "857823500",
+      "title": "Registered Nurse-Assistant Nurse Manager",
+      "company": "Veterans Health Administration",
+      "location": "Cleveland, Ohio",
+      "url": "https://www.usajobs.gov:443/job/857823500",
+      "status": "refusé",
+      "notes": "",
+      "dateAdded": "2026-02-19T13:43:01.385Z"
+    },
+    {
+      "id": "4e89",
+      "userId": "ec2b",
+      "offerId": "858160800",
+      "title": "CYS Program Associate Homework Lab NF-03",
+      "company": "United States Army Installation Management Command",
+      "location": "Landstuhl, Germany",
+      "url": "https://www.usajobs.gov:443/job/858160800",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-19T13:44:26.774Z"
+    },
+    {
+      "id": "93c6",
+      "userId": "ec2b",
+      "offerId": "858477700",
+      "title": "Recreation Assistant (Lifeguard)",
+      "company": "Commander, Navy Installations Command",
+      "location": "Dahlgren, Virginia",
+      "url": "https://www.usajobs.gov:443/job/858477700",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-22T20:46:08.276Z"
+    },
+    {
+      "id": "946d",
+      "userId": "ec2b",
+      "offerId": "858411900",
+      "title": "SUPPLY TECHNICIAN (Title 32)",
+      "company": "Army National Guard Units",
+      "location": "Camp J T Robinson, Arkansas",
+      "url": "https://www.usajobs.gov:443/job/858411900",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-22T20:58:40.831Z"
+    },
+    {
+      "id": "640a",
+      "userId": "ec2b",
+      "offerId": "858475800",
+      "title": "Recreation Aid (Lifeguard)",
+      "company": "Air Education and Training Command",
+      "location": "Fort Sam Houston, Texas",
+      "url": "https://www.usajobs.gov:443/job/858475800",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-22T20:58:41.549Z"
+    },
+    {
+      "id": "d077",
+      "userId": "ec2b",
+      "offerId": "857070900",
+      "title": "Aviation Safety Technician",
+      "company": "Federal Aviation Administration",
+      "location": "Anchorage, Alaska",
+      "url": "https://www.usajobs.gov:443/job/857070900",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-22T20:58:43.234Z"
+    },
+    {
+      "id": "5d0b",
+      "userId": "ec2b",
+      "offerId": "857870900",
+      "title": "Supervisory Air Traffic Control Specialist  (Operations Supervisor)",
+      "company": "Federal Aviation Administration",
+      "location": "Sanford, Florida",
+      "url": "https://www.usajobs.gov:443/job/857870900",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-22T20:58:44.687Z"
+    },
+    {
+      "id": "3ceb",
+      "userId": "ec2b",
+      "offerId": "858161000",
+      "title": "Registered Nurse - Assistant Nurse Manager - EDRP Authorized",
+      "company": "Veterans Health Administration",
+      "location": "Multiple Locations",
+      "url": "https://www.usajobs.gov:443/job/858161000",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-22T20:58:45.493Z"
+    },
+    {
+      "id": "7f7b",
+      "userId": "ec2b",
+      "offerId": "858166300",
+      "title": "SUPPLY TECHNICIAN",
+      "company": "Naval Supply Systems Command",
+      "location": "Naval Air Station Patuxent River, Maryland",
+      "url": "https://www.usajobs.gov:443/job/858166300",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-22T20:58:46.623Z"
+    },
+    {
+      "id": "d548",
+      "userId": "ec2b",
+      "offerId": "858172700",
+      "title": "Nurse (Ambulatory Care)",
+      "company": "Military Treatment Facilities under DHA",
+      "location": "El Segundo, California",
+      "url": "https://www.usajobs.gov:443/job/858172700",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-22T20:58:47.720Z"
+    },
+    {
+      "id": "9069",
+      "userId": "ec2b",
+      "offerId": "858189100",
+      "title": "Supervisory Nurse (Clinical/Perioperative)",
+      "company": "Military Treatment Facilities under DHA",
+      "location": "Fort Hood, Texas",
+      "url": "https://www.usajobs.gov:443/job/858189100",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-22T20:58:48.570Z"
+    },
+    {
+      "id": "603e",
+      "userId": "ec2b",
+      "offerId": "858328700",
+      "title": "Supervisory Air Traffic Control Specialist  (Operations Supervisor)",
+      "company": "Federal Aviation Administration",
+      "location": "Fort Lauderdale, Florida",
+      "url": "https://www.usajobs.gov:443/job/858328700",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-22T20:58:51.035Z"
+    },
+    {
+      "id": "edc9",
+      "userId": "ec2b",
+      "offerId": "858327900",
+      "title": "Psychology Technician",
+      "company": "Military Treatment Facilities under DHA",
+      "location": "Fort Riley, Kansas",
+      "url": "https://www.usajobs.gov:443/job/858327900",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-22T20:58:52.144Z"
+    },
+    {
+      "id": "0aee",
+      "userId": "ec2b",
+      "offerId": "858310600",
+      "title": "Electrician",
+      "company": "United States Army Installation Management Command",
+      "location": "Fort Greely, Alaska",
+      "url": "https://www.usajobs.gov:443/job/858310600",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-22T20:58:52.927Z"
+    },
+    {
+      "id": "2240",
+      "userId": "370b",
+      "offerId": "858478300",
+      "title": "Recreation Aid (Lifeguard/WSI)",
+      "company": "Air Education and Training Command",
+      "location": "Fort Sam Houston, Texas",
+      "url": "https://www.usajobs.gov:443/job/858478300",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-22T22:22:16.447Z"
+    },
+    {
+      "id": "e424",
+      "userId": "370b",
+      "offerId": "858478100",
+      "title": "Recreation Aid (Pool Cashier) Flex",
+      "company": "Commander, Navy Installations Command",
+      "location": "Dahlgren, Virginia",
+      "url": "https://www.usajobs.gov:443/job/858478100",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-22T22:23:52.922Z"
     }
   ]
 }

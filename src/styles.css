@@ -1,1 +1,21 @@
 @import "tailwindcss";
+
+/* Tell Tailwind v4 to use class-based dark mode (the `dark` class on <html>)
+   instead of the default prefers-color-scheme media query. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Minimal CSS variables fallback for non-tailwind places. Tailwind dark-mode uses the `dark` class on <html>. */
+:root {
+	--app-bg: #ffffff;
+	--app-text: #1f2937;
+}
+
+.dark {
+	--app-bg: #0b1220;
+	--app-text: #e6eef8;
+}
+
+body {
+	background-color: var(--app-bg);
+	color: var(--app-text);
+}

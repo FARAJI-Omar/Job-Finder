@@ -1,7 +1,7 @@
 <div class="space-y-4">
-  <h2 class="text-lg font-bold text-gray-900 mb-4 lg:hidden">Filtres</h2>
+  <h2 class="text-lg font-bold text-gray-900 dark:text-gray-100 mb-4 lg:hidden">Filtres</h2>
   <!-- Sort by -->
-  <div class="bg-orange-50 rounded-lg shadow-md p-4">
+  <div class="bg-orange-50 dark:bg-gray-800 rounded-lg shadow-md p-4">
     <div class="flex items-center gap-2 mb-4">
       <svg class="w-5 h-5 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path
@@ -11,12 +11,12 @@
           d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12"
         />
       </svg>
-      <h3 class="text-sm font-semibold text-gray-900">Trier par</h3>
+      <h3 class="text-sm font-semibold text-gray-900 dark:text-gray-100">Trier par</h3>
     </div>
     <select
       [value]="currentSort()"
       (change)="onSortChange($event)"
-      class="w-full px-2 py-1 border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-orange-400 bg-white"
+      class="w-full px-2 py-1 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-1 focus:ring-orange-400 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100"
     >
       <option value="newest">Le plus récent</option>
       <option value="oldest">Le plus ancien</option>
@@ -24,8 +24,8 @@
   </div>
 
   <!-- Job Type -->
-  <div class="bg-orange-50 rounded-lg shadow-md p-4">
-    <h3 class="text-sm font-semibold text-gray-900 mb-4">Type d'emploi</h3>
+  <div class="bg-orange-50 dark:bg-gray-800 rounded-lg shadow-md p-4">
+    <h3 class="text-sm font-semibold text-gray-900 dark:text-gray-100 mb-4">Type d'emploi</h3>
     <div class="space-y-3">
       <label class="flex items-center justify-between cursor-pointer group">
         <div class="flex items-center">
@@ -34,7 +34,10 @@
             checked
             class="w-4 h-4 border-gray-300 rounded focus:ring-1 focus:ring-orange-400"
           />
-          <span class="ml-3 text-gray-700 group-hover:text-gray-900">Temps plein</span>
+          <span
+            class="ml-3 text-gray-700 dark:text-gray-300 group-hover:text-gray-900 dark:group-hover:text-white"
+            >Temps plein</span
+          >
         </div>
       </label>
       <label class="flex items-center justify-between cursor-pointer group">
@@ -43,7 +46,10 @@
             type="checkbox"
             class="w-4 h-4 border-gray-300 rounded focus:ring-1 focus:ring-orange-400"
           />
-          <span class="ml-3 text-gray-700 group-hover:text-gray-900">Temps partiel</span>
+          <span
+            class="ml-3 text-gray-700 dark:text-gray-300 group-hover:text-gray-900 dark:group-hover:text-white"
+            >Temps partiel</span
+          >
         </div>
       </label>
       <label class="flex items-center justify-between cursor-pointer group">
@@ -52,7 +58,10 @@
             type="checkbox"
             class="w-4 h-4 border-gray-300 rounded focus:ring-1 focus:ring-orange-400"
           />
-          <span class="ml-3 text-gray-700 group-hover:text-gray-900">Contrat</span>
+          <span
+            class="ml-3 text-gray-700 dark:text-gray-300 group-hover:text-gray-900 dark:group-hover:text-white"
+            >Contrat</span
+          >
         </div>
       </label>
       <label class="flex items-center justify-between cursor-pointer group">
@@ -61,15 +70,18 @@
             type="checkbox"
             class="w-4 h-4 border-gray-300 rounded focus:ring-1 focus:ring-orange-400"
           />
-          <span class="ml-3 text-gray-700 group-hover:text-gray-900">Freelance</span>
+          <span
+            class="ml-3 text-gray-700 dark:text-gray-300 group-hover:text-gray-900 dark:group-hover:text-white"
+            >Freelance</span
+          >
         </div>
       </label>
     </div>
   </div>
 
   <!-- Workplace -->
-  <div class="bg-orange-50 rounded-lg shadow-md p-6">
-    <h3 class="text-sm font-semibold text-gray-900 mb-4">Lieu de travail</h3>
+  <div class="bg-orange-50 dark:bg-gray-800 rounded-lg shadow-md p-6">
+    <h3 class="text-sm font-semibold text-gray-900 dark:text-gray-100 mb-4">Lieu de travail</h3>
     <div class="space-y-3">
       <label class="flex items-center cursor-pointer group">
         <input
@@ -77,42 +89,59 @@
           checked
           class="w-4 h-4 border-gray-300 rounded focus:ring-1 focus:ring-orange-400"
         />
-        <span class="ml-3 text-gray-700 group-hover:text-gray-900">Sur site</span>
+        <span
+          class="ml-3 text-gray-700 dark:text-gray-300 group-hover:text-gray-900 dark:group-hover:text-white"
+          >Sur site</span
+        >
       </label>
       <label class="flex items-center cursor-pointer group">
         <input
           type="checkbox"
           class="w-4 h-4 border-gray-300 rounded focus:ring-1 focus:ring-orange-400"
         />
-        <span class="ml-3 text-gray-700 group-hover:text-gray-900">Hybride</span>
+        <span
+          class="ml-3 text-gray-700 dark:text-gray-300 group-hover:text-gray-900 dark:group-hover:text-white"
+          >Hybride</span
+        >
       </label>
       <label class="flex items-center cursor-pointer group">
         <input
           type="checkbox"
           class="w-4 h-4 border-gray-300 rounded focus:ring-1 focus:ring-orange-400"
         />
-        <span class="ml-3 text-gray-700 group-hover:text-gray-900">À distance</span>
+        <span
+          class="ml-3 text-gray-700 dark:text-gray-300 group-hover:text-gray-900 dark:group-hover:text-white"
+          >À distance</span
+        >
       </label>
     </div>
   </div>
 
   <!-- Salary Range -->
-  <div class="bg-orange-50 rounded-lg shadow-md p-6">
-    <h3 class="text-sm font-semibold text-gray-900 mb-4">Fourchette de salaire</h3>
+  <div class="bg-orange-50 dark:bg-gray-800 rounded-lg shadow-md p-6">
+    <h3 class="text-sm font-semibold text-gray-900 dark:text-gray-100 mb-4">
+      Fourchette de salaire
+    </h3>
     <div class="space-y-4">
-      <p>min <input
-        type="range"
-        min="0"
-        max="200"
-        class="w-[80%] h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-orange-500"
-      /></p>
-      <p>max <input
-        type="range"
-        min="0"
-        max="200"
-        class="w-[80%] h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-orange-500"
-      /></p>
-      <div class="flex justify-between text-sm text-gray-500">
+      <p>
+        min
+        <input
+          type="range"
+          min="0"
+          max="200"
+          class="w-[80%] h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-orange-500"
+        />
+      </p>
+      <p>
+        max
+        <input
+          type="range"
+          min="0"
+          max="200"
+          class="w-[80%] h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-orange-500"
+        />
+      </p>
+      <div class="flex justify-between text-sm text-gray-500 dark:text-gray-400">
         <span>$0</span>
         <span>$200k+</span>
       </div>

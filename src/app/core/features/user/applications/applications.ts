@@ -31,6 +31,8 @@ export class Applications implements OnInit {
   successMessage = signal('');
   showDeleteDialog = signal(false);
   applicationToDelete = signal<string | null>(null);
+
+  totalApplications = this.store.selectSignal(selectTotalApplied);
   
   filterStatus = signal<'all' | 'en_attente' | 'accepté' | 'refusé'>('all');
   
